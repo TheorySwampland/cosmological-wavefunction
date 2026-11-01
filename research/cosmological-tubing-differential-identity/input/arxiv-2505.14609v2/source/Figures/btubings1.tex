@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=1]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (0,1);
+        \coordinate (C) at (-2/3-0.2,-2/3);
+                \coordinate (D) at (2/3+0.2,-2/3);
+    \draw[thick] (B) -- (A) -- (C);
+        \draw[thick] (D) -- (A) ;
+    \fill[black] (A) circle (2pt);
+    \fill[black] (B) circle (2pt);
+        \fill[black] (C) circle (2pt);
+                \fill[black] (D) circle (2pt);
+                            \draw[thick, black] (A) ellipse (0.15cm and 0.15cm);
+                           \draw[thick, black] (0,1/2) ellipse (0.3cm and 0.75cm);  
+
+
+\end{tikzpicture}

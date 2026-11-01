@@ -1,0 +1,52 @@
+\usetikzlibrary {arrows.meta}
+\begin{tikzpicture}[scale=2]
+    \coordinate (A) at (1,0);
+    \coordinate (B) at ({cos(60)},{sin(60)});
+    \coordinate (C) at ({cos(120)},{sin(120)});
+    \coordinate (D) at ({cos(180)},{sin(180)});
+    \coordinate (E) at ({cos(240)},{sin(240)});
+    \coordinate (F) at ({cos(300)},{sin(300)});
+    \node[right] at (A) {3};
+    \node[above] at (B) {4};
+    \node[above] at (C) {5};
+    \node[left] at (D) {6};
+    \node[below] at (E) {1};
+    \node[below] at (F) {2};
+    \draw[thick] (A) -- (B);
+    \draw[thick] (B) -- (C);
+    \draw[thick] (C) -- (D);
+    \draw[thick] (D) -- (E);
+    \draw[thick] (E) -- (F);
+    \draw[thick] (F) -- (A);
+    
+    \draw[thick] (E)--(A) node[midway,below]{$a_1$};
+    \draw[thick] (E)--(B) node[midway,right]{$a_2$};
+    \draw[thick] (E)--(C) node[midway,right]{$a_3$};
+
+
+    \node at (2,0) {$\longrightarrow$};
+
+    \coordinate (G) at (1+4,0);
+    \coordinate (H) at ({cos(60)+4},{sin(60)});
+    \coordinate (I) at ({cos(120)+4},{sin(120)});
+    \coordinate (J) at ({cos(180)+4},{sin(180)});
+    \coordinate (K) at ({cos(240)+4},{sin(240)});
+    \coordinate (L) at ({cos(300)+4},{sin(300)});
+    \node[right] at (G) {3};
+    \node[above] at (H) {4};
+    \node[above] at (I) {5};
+    \node[left] at (J) {6};
+    \node[below] at (K) {1};
+    \node[below] at (L) {2};
+    \draw[thick] (G) -- (H);
+    \draw[thick] (H) -- (I);
+    \draw[thick] (I) -- (J);
+    \draw[thick] (J) -- (K);
+    \draw[thick] (K) -- (L);
+    \draw[thick] (L) -- (G);
+    
+    \draw[thick] (K)--(G) node[midway,below]{$a_1$};
+    \draw[thick] (G)--(I) node[midway,above]{$a_4$};
+    \draw[thick] (K)--(I) node[midway,right]{$a_3$};
+    
+\end{tikzpicture}

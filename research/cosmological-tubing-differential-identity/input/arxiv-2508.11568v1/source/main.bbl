@@ -1,0 +1,147 @@
+
+\providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{10}
+
+\bibitem{Arkani-Hamed:2017tmz}
+N.~Arkani-Hamed, Y.~Bai and T.~Lam, \emph{{Positive Geometries and Canonical
+  Forms}}, \href{https://doi.org/10.1007/JHEP11(2017)039}{\emph{JHEP}
+  {\bfseries 11} (2017) 039},
+  [\href{https://arxiv.org/abs/1703.04541}{{\ttfamily 1703.04541}}].
+
+\bibitem{Arkani-Hamed:2013jha}
+N.~Arkani-Hamed and J.~Trnka, \emph{{The Amplituhedron}},
+  \href{https://doi.org/10.1007/JHEP10(2014)030}{\emph{JHEP} {\bfseries 10}
+  (2014) 030}, [\href{https://arxiv.org/abs/1312.2007}{{\ttfamily 1312.2007}}].
+
+\bibitem{Arkani-Hamed:2017mur}
+N.~Arkani-Hamed, Y.~Bai, S.~He and G.~Yan, \emph{{Scattering Forms and the
+  Positive Geometry of Kinematics, Color and the Worldsheet}},
+  \href{https://doi.org/10.1007/JHEP05(2018)096}{\emph{JHEP} {\bfseries 05}
+  (2018) 096}, [\href{https://arxiv.org/abs/1711.09102}{{\ttfamily
+  1711.09102}}].
+
+\bibitem{He:2023rou}
+S.~He, Y.-t. Huang and C.-K. Kuo, \emph{{The ABJM Amplituhedron}},
+  \href{https://arxiv.org/abs/2306.00951}{{\ttfamily 2306.00951}}.
+
+\bibitem{Arkani-Hamed:2017fdk}
+N.~Arkani-Hamed, P.~Benincasa and A.~Postnikov, \emph{{Cosmological Polytopes
+  and the Wavefunction of the Universe}},
+  \href{https://arxiv.org/abs/1709.02813}{{\ttfamily 1709.02813}}.
+
+\bibitem{Henn:2013pwa}
+J.~M. Henn, \emph{{Multiloop integrals in dimensional regularization made
+  simple}}, \href{https://doi.org/10.1103/PhysRevLett.110.251601}{\emph{Phys.
+  Rev. Lett.} {\bfseries 110} (2013) 251601},
+  [\href{https://arxiv.org/abs/1304.1806}{{\ttfamily 1304.1806}}].
+
+\bibitem{Arkani-Hamed:2023bsv}
+N.~Arkani-Hamed, D.~Baumann, A.~Hillman, A.~Joyce, H.~Lee and G.~L. Pimentel,
+  \emph{{Kinematic Flow and the Emergence of Time}},
+  \href{https://arxiv.org/abs/2312.05300}{{\ttfamily 2312.05300}}.
+
+\bibitem{Arkani-Hamed:2023kig}
+N.~Arkani-Hamed, D.~Baumann, A.~Hillman, A.~Joyce, H.~Lee and G.~L. Pimentel,
+  \emph{{Differential Equations for Cosmological Correlators}},
+  \href{https://arxiv.org/abs/2312.05303}{{\ttfamily 2312.05303}}.
+
+\bibitem{Baumann:2024mvm}
+D.~Baumann, H.~Goodhew and H.~Lee, \emph{{Kinematic Flow for Cosmological Loop
+  Integrands}},  \href{https://arxiv.org/abs/2410.17994}{{\ttfamily
+  2410.17994}}.
+
+\bibitem{Hang:2024xas}
+Y.~Hang and C.~Shen, \emph{{A Note on Kinematic Flow and Differential Equations
+  for Two-Site One-Loop Graph in FRW Spacetime}},
+  \href{https://arxiv.org/abs/2410.17192}{{\ttfamily 2410.17192}}.
+
+\bibitem{De:2024zic}
+S.~De and A.~Pokraka, \emph{{A physical basis for cosmological correlators from
+  cuts}},  \href{https://arxiv.org/abs/2411.09695}{{\ttfamily 2411.09695}}.
+
+\bibitem{He:2024olr}
+S.~He, X.~Jiang, J.~Liu, Q.~Yang and Y.-Q. Zhang, \emph{{Differential equations
+  and recursive solutions for cosmological amplitudes}},
+  \href{https://doi.org/10.1007/JHEP01(2025)001}{\emph{JHEP} {\bfseries 01}
+  (2025) 001}, [\href{https://arxiv.org/abs/2407.17715}{{\ttfamily
+  2407.17715}}].
+
+\bibitem{Baumann:2025qjx}
+D.~Baumann, H.~Goodhew, A.~Joyce, H.~Lee, G.~L. Pimentel and T.~Westerdijk,
+  \emph{{Geometry of Kinematic Flow}},
+  \href{https://arxiv.org/abs/2504.14890}{{\ttfamily 2504.14890}}.
+
+\bibitem{Capuano:2025ehm}
+M.~Capuano, L.~Ferro, T.~Lukowski and A.~Palazio, \emph{{Canonical Differential
+  Equations for Cosmology from Positive Geometries}},
+  \href{https://arxiv.org/abs/2505.14609}{{\ttfamily 2505.14609}}.
+
+\bibitem{Glew:2025arc}
+R.~Glew, \emph{{Correlators from Amplitubes}},
+  \href{https://arxiv.org/abs/2507.07199}{{\ttfamily 2507.07199}}.
+
+\bibitem{Glew:2025ugf}
+R.~Glew, \emph{{Wavefunction coefficients from Amplitubes}},
+  \href{https://arxiv.org/abs/2503.13596}{{\ttfamily 2503.13596}}.
+
+\bibitem{Caron-Huot:2021xqj}
+S.~Caron-Huot and A.~Pokraka, \emph{{Duals of Feynman integrals. Part I.
+  Differential equations}},
+  \href{https://doi.org/10.1007/JHEP12(2021)045}{\emph{JHEP} {\bfseries 12}
+  (2021) 045}, [\href{https://arxiv.org/abs/2104.06898}{{\ttfamily
+  2104.06898}}].
+
+\bibitem{Caron-Huot:2021iev}
+S.~Caron-Huot and A.~Pokraka, \emph{{Duals of Feynman Integrals. Part II.
+  Generalized unitarity}},
+  \href{https://doi.org/10.1007/JHEP04(2022)078}{\emph{JHEP} {\bfseries 04}
+  (2022) 078}, [\href{https://arxiv.org/abs/2112.00055}{{\ttfamily
+  2112.00055}}].
+
+\bibitem{Fevola:2024nzj}
+C.~Fevola, G.~L. Pimentel, A.-L. Sattelberger and T.~Westerdijk,
+  \emph{{Algebraic Approaches to Cosmological Integrals}},
+  \href{https://arxiv.org/abs/2410.14757}{{\ttfamily 2410.14757}}.
+
+\bibitem{dupont2015orliksolomonmodelhypersurfacearrangements}
+C.~Dupont, \emph{The orlik-solomon model for hypersurface arrangements},  2015.
+
+\bibitem{orlik1980combinatorics}
+P.~Orlik and L.~Solomon, \emph{Combinatorics and topology of complements of
+  hyperplanes}, {\emph{Inventiones mathematicae} {\bfseries 56} (1980)
+  167--189}.
+
+\bibitem{U+HarryTalk}
+H.~Goodhew,
+  \emph{\href{https://positive-geometry.com/events/online-seminars/online-seminar/online-seminar-harry-goodhew}{Geometry
+  of kinematic flow}},  Universe+ online seminar, July 2025.
+
+\bibitem{Abreu:2019wzk}
+S.~Abreu, R.~Britto, C.~Duhr, E.~Gardi and J.~Matthew, \emph{{From positive
+  geometries to a coaction on hypergeometric functions}},
+  \href{https://doi.org/10.1007/JHEP02(2020)122}{\emph{JHEP} {\bfseries 02}
+  (2020) 122}, [\href{https://arxiv.org/abs/1910.08358}{{\ttfamily
+  1910.08358}}].
+
+\bibitem{McLeodPokrakaRen}
+A.~McLeod, A.~Pokraka and L.~Ren, \emph{{A coaction for cosmological
+  integrals}}, .
+
+\bibitem{De:2023xue}
+S.~De and A.~Pokraka, \emph{{Cosmology meets cohomology}},
+  \href{https://doi.org/10.1007/JHEP03(2024)156}{\emph{JHEP} {\bfseries 03}
+  (2024) 156}, [\href{https://arxiv.org/abs/2308.03753}{{\ttfamily
+  2308.03753}}].
+
+\bibitem{Arkani-Hamed:2024jbp}
+N.~Arkani-Hamed, C.~Figueiredo and F.~Vaz\~ao, \emph{{Cosmohedra}},
+  \href{https://arxiv.org/abs/2412.19881}{{\ttfamily 2412.19881}}.
+
+\bibitem{Glew:2025otn}
+R.~Glew and T.~Lukowski, \emph{{Amplitubes: Graph Cosmohedra}},
+  \href{https://arxiv.org/abs/2502.17564}{{\ttfamily 2502.17564}}.
+
+\bibitem{Forcey:2025voc}
+S.~Forcey, R.~Glew and H.~Kim, \emph{{Acyclonesto-cosmohedra}},
+  \href{https://arxiv.org/abs/2507.09736}{{\ttfamily 2507.09736}}.
+
+\end{thebibliography}\endgroup

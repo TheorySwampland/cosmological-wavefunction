@@ -1,0 +1,120 @@
+\begin{tikzpicture}[scale=0.57]
+	 \fill[blue, opacity=0.35] (-2,8) -- (-2,9.5) -- (-0.5,8) -- cycle; 
+	  \fill[blue, opacity=0.35] (-2,11.5) -- (-2,14) -- (4,8) -- (1.5,8) -- cycle;         
+	\draw[->, thick] (-5,11) -- (5,+11) node[right] {$X_1$};
+	\draw[->, thick] (1,-5+10) -- (1,5+10) node[above] {$X_2$};
+	\node[below left, font=\small] at (1,11) {$0$};
+
+
+	\node[blue, fill=white, inner sep=2pt, font=\tiny, anchor=west,rotate=90, xshift=0mm]
+        at (-2.5, 5.2) {$X_1+Y_{1,2}^{(1)}+Y_{1,2}^{(2)}=0$};
+    \node[blue, fill=white, inner sep=0pt, font=\tiny, anchor=west, xshift=2mm]
+        at (-7.8, 7.5) {$X_2+Y_{1,2}^{(1)}+Y_{1,2}^{(2)}=0$};
+    \draw[blue, very thick] (-2, -5+10) -- (-2, 5+10);
+	\draw[blue, very thick] (-5, -2+10) -- (5, -2+10);
+	\draw[blue, very thick] (-3, 15) -- (5, 7);
+	\draw[blue, very thick] (-5, 12.5) -- (2.5, 5);
+	\draw[blue, very thick] (-5, 14.5) -- (4.5, 5);
+  \node[blue, fill=white, inner sep=2pt, font=\tiny, anchor=west,rotate=-45, xshift=0mm]
+       at (-5.5, 15.7) {$X_1+X_{2}+2Y_{1,2}^{(1)}=0$};
+  \node[blue, fill=white, inner sep=2pt, font=\tiny, anchor=west,rotate=-45, xshift=0mm]
+        at (-6, 12.8) {$X_1+X_{2}+2Y_{1,2}^{(2)}=0$};
+  \node[blue, fill=white, inner sep=2pt, font=\tiny, anchor=west,rotate=-45, xshift=0mm]
+        at (2, 10.5) {$X_1+X_{2}=0$};
+        \node at (6.5,11) {$=$} ;
+        \node[black, anchor=west, xshift=0mm]
+        at (-0.4, 4) {$\widetilde{\Omega}^{\text{flat}}_{\input{Figures/graph_cyclic_2.tex}}$};
+        \node at (6.5,4) {$=$};
+
+%%%%%%%%%%%%%%
+	 \fill[blue, opacity=0.35] (4/2-11,-2/2) -- (5/2-11,-2/2) -- (5/2-11,5/2) -- (-2/2-11,5/2) -- (-2/2-11,4/2) -- cycle; 
+        
+	\draw[->, thick] (-5/2-11,1/2) -- (5/2-11,1/2) node[right,font=\tiny] {$X_1$};
+	\draw[->, thick] (1/2-11,-5/2) -- (1/2-11,5/2) node[above,font=\tiny] {$X_2$};
+	\node[below left, font=\tiny] at (1/2-11,1/2) {$0$};
+
+
+    \draw[blue, very thick] (-2/2-11, -5/2) -- (-2/2-11, 5/2);
+	\draw[blue, very thick] (-5/2-11, -2/2) -- (5/2-11, -2/2);
+	\draw[blue, very thick] (-3/2-11, 5/2) -- (5/2-11, -3/2);
+     
+     \node at (5/2-9.7,1/2) {$-$} ;  	
+     
+   %  \node at (5/2-16.5,-3.7) {$=$};
+     \node at (1/2-11.2,-3.7){${\omega}_{\input{Figures/graph_cyclic_2.tex}}$};
+     \node at (5/2-2.3,-3.7) {$-$};
+     \node at (1/2-4.2,-3.7){${\omega}_{\,\input{Figures/graph_cyclic_2_cut1.tex}}$};
+     \node at (5/2-9.7,-3.7) {$-$};
+     \node at (1/2+3.8,-3.7){${\omega}_{\input{Figures/graph_cyclic_2_cut2.tex}}$};
+     \node at (5/2+5.3,-3.7) {$+$};
+     \node at (1/2+10.85,-3.7){${\omega}_{\input{Figures/graph_cyclic_2_cut12.tex}}$};
+%%%%%%%%%%%	
+		 \fill[blue, opacity=0.35] (1.5/2-4,-2/2) -- (5/2-4,-2/2) -- (5/2-4,5/2) -- (-2/2-4,5/2) -- (-2/2-4,1.5/2) -- cycle; 
+        
+	\draw[->, thick] (-5/2-4,1/2) -- (5/2-4,1/2) node[right,font=\tiny] {$X_1$};
+	\draw[->, thick] (1/2-4,-5/2) -- (1/2-4,5/2) node[above,font=\tiny] {$X_2$};
+	\node[below left, font=\tiny] at (1/2-4,1/2) {$0$};
+
+
+    \draw[blue, very thick] (-2/2-4, -5/2) -- (-2/2-4, 5/2);
+	\draw[blue, very thick] (-5/2-4, -2/2) -- (5/2-4, -2/2);
+
+
+	\draw[blue, very thick] (-5/2-4, 4.5/2) -- (4.5/2-4, -5/2);
+ %       \node at (5/2-16.5,1/2) {$=$} ; 
+        \node at (5/2-2.3,1/2) {$-$} ;  
+        
+        
+        
+%%%%%%%%%%%%%%%
+		 \fill[blue, opacity=0.35] (-0.5/2+4,-2/2) -- (5/2+4,-2/2) -- (5/2+4,5/2) -- (-2/2+4,5/2) -- (-2/2+4,-0.5/2) -- cycle; 
+        
+	\draw[->, thick] (-5/2+4,1/2) -- (5/2+4,1/2) node[right,font=\tiny] {$X_1$};
+	\draw[->, thick] (1/2+4,-5/2) -- (1/2+4,5/2) node[above,font=\tiny] {$X_2$};
+	\node[below left, font=\tiny] at (1/2+4,1/2) {$0$};
+
+
+    \draw[blue, very thick] (-2/2+4, -5/2) -- (-2/2+4, 5/2);
+	\draw[blue, very thick] (-5/2+4, -2/2) -- (5/2+4, -2/2);
+	\draw[blue, very thick] (-5/2+4, 2.5/2) -- (2.5/2+4, -5/2);
+	\node at (5/2+5.3,1/2) {$+$} ; 
+
+   
+%%%%%%%%%%%%%%	
+	\fill[blue, opacity=0.35] (-2/2+11,-2/2) -- (5/2+11,-2/2) -- (5/2+11,5/2) -- (-2/2+11,5/2) -- cycle; 
+        
+	\draw[->, thick] (-5/2+11,1/2) -- (5/2+11,1/2) node[right,font=\tiny] {$X_1$};
+	\draw[->, thick] (1/2+11,-5/2) -- (1/2+11,5/2) node[above,font=\tiny] {$X_2$};
+	\node[below left, font=\tiny] at (1/2+11,1/2) {$0$};
+
+
+    \draw[blue, very thick] (-2/2+11, -5/2) -- (-2/2+11, 5/2);
+	\draw[blue, very thick] (-5/2+11, -2/2) -- (5/2+11, -2/2);
+    
+%%%%%%%%%%%%%% horizontal line equation	
+\node[blue, fill=white, inner sep=0.3pt, font=\tiny, anchor=west, xshift=0mm, scale=0.7]
+        at (-4.8, -1.5) {$X_2+Y_{1,2}^{(1)}+2Y_{1,2}^{(2)}=0$};
+        \node[blue, fill=white, inner sep=0.3pt, font=\tiny, anchor=west, xshift=0mm, scale=0.7]
+        at (-11.9, -1.5) {$X_2+Y_{1,2}^{(1)}+2Y_{1,2}^{(2)}=0$};
+        \node[blue, fill=white, inner sep=0.3pt, font=\tiny, anchor=west, xshift=0mm, scale=0.7]
+        at (0.7, -1.5) {$X_2+Y_{1,2}^{(1)}+2Y_{1,2}^{(2)}=0$};
+        \node[blue, fill=white, inner sep=0.3pt, font=\tiny, anchor=west, xshift=0mm, scale=0.7]
+        at (10.1, -1.5) {$X_2+Y_{1,2}^{(1)}+2Y_{1,2}^{(2)}=0$};
+
+%%%%%%%%%%%%%% vertical line equation	
+        \node[blue, fill=white,inner sep=0pt,font=\tiny, anchor=west, xshift=0mm, rotate=90,scale=0.7]
+        at (-5.4, -0.95) {$X_1+Y_{1,2}^{(1)}+2Y_{1,2}^{(2)}=0$};
+        \node[blue, fill=white, inner sep=0.3pt, font=\tiny, anchor=west, xshift=0mm, rotate=90,scale=0.7]
+        at (-12.4, -0.95) {$X_1+Y_{1,2}^{(1)}+2Y_{1,2}^{(2)}=0$};
+        \node[blue, fill=white, inner sep=0.3pt, font=\tiny, anchor=west, xshift=0mm, rotate=90,scale=0.7]
+        at (2.6, -0.95) {$X_1+Y_{1,2}^{(1)}+2Y_{1,2}^{(2)}=0$};
+        \node[blue, fill=white, inner sep=0.3pt, font=\tiny, anchor=west, xshift=0mm, rotate=90,scale=0.7]
+        at (9.6, -0.95) {$X_1+Y_{1,2}^{(1)}+2Y_{1,2}^{(2)}=0$};
+%%%%%%%%%%%%%% diagonal line equation
+\node[blue, fill=white, inner sep=0.3pt, font=\tiny, anchor=west,rotate=-45, xshift=0mm,scale=0.7]
+        at (-4.9, 1.23) {$X_1+X_{2}+2Y_{1,2}^{(1)}=0$};
+         \node[blue, fill=white, inner sep=0.3pt, font=\tiny, anchor=west,rotate=-45, xshift=0mm,scale=0.7]
+        at (3.2, 0.1) {$X_1+X_{2}+2Y_{1,2}^{(2)}=0$};
+         \node[blue, fill=white, inner sep=1pt, font=\tiny, anchor=west,rotate=-45, xshift=0mm,scale=0.7]
+        at (-11.2, 1.7) {$X_1+X_{2}=0$};
+\end{tikzpicture}

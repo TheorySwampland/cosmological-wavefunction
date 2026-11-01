@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=1]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (0,1);
+        \coordinate (C) at (-2/3-0.2,-2/3);
+                \coordinate (D) at (2/3+0.2,-2/3);
+    \draw[thick] (B) -- (A) --(C);
+        \draw[thick] (D) -- (A) ;
+    \fill[black] (A) circle (2pt);
+    \fill[black] (B) circle (2pt);
+        \fill[black] (C) circle (2pt);
+                \fill[black] (D) circle (2pt);
+                    %        \draw[thick, black] (D) ellipse (0.15cm and 0.15cm);
+                         %             \draw[thick, black] (D) ellipse (0.15cm and 0.15cm);
+                                                           \draw[thick, black] (0,1/2) ellipse (0.3cm and 0.75cm);  
+                           %\draw[thick, black] (0,1/2) ellipse (0.3cm and 0.75cm);  
+
+                
+ ;  
+
+\draw [thick,red] ($(B)+(0,0.8)$) to[out=0,in=90] ($(A)+(0.9,0.65)$) to[out=270, in=135] ($(D)+(0.45,0.8)$) to[out=315,in=45] ($(D)+(0.5,-0.5)$) to[out=225,in=315] ($(D)+(-0.55,-0.6)$) to[out=135,in=0] ($(A)+(0,-1.15)$) to[out=180,in=45] ($(C)+((0.55,-0.6)$) to[out=225,in=315] ($(C)+(-0.5,-0.5)$) to[out=135,in=225] ($(C)+(-0.45,0.8)$) to[out=45,in=270] ($(A)+(-0.9,0.65)$) to[out=90,in=180] ($(B)+(0,0.8)$);
+
+
+\end{tikzpicture}

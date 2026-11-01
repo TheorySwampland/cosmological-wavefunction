@@ -1,0 +1,251 @@
+\begin{thebibliography}{10}
+\ifx\href\asklfhas\newcommand{\href}[2]{#2}\fi
+\ifx\arxivref\asklfhas\newcommand{\arxivref}[2]{\href{http://arxiv.org/abs/#1}{#2}}\fi
+\ifx\doiref\asklfhas\newcommand{\doiref}[2]{\href{http://dx.doi.org/#1}{#2}}\fi
+\raggedright
+\small
+\parskip 0pt
+
+\bibitem{De:2023xue}
+S.~De and A.~Pokraka,
+\textit{``{Cosmology meets cohomology}''},
+\textsf{\doiref{10.1007/JHEP03(2024)156}{JHEP~2403,~156~(2024)}},
+\texttt{\arxivref{2308.03753}{arxiv:2308.03753}}.
+
+\bibitem{De:2024zic}
+S.~De and A.~Pokraka,
+\textit{``{A physical basis for cosmological correlators from cuts}''},
+\textsf{\doiref{10.1007/JHEP03(2025)040}{JHEP~2503,~040~(2025)}},
+\texttt{\arxivref{2411.09695}{arxiv:2411.09695}}.
+
+\bibitem{Arkani-Hamed:2023kig}
+N.~Arkani-Hamed, D.~Baumann, A.~Hillman, A.~Joyce, H.~Lee and G.~L.~Pimentel,
+\textit{``{Differential Equations for Cosmological Correlators}''},
+\texttt{\arxivref{2312.05303}{arxiv:2312.05303}}.
+
+\bibitem{Arkani-Hamed:2023bsv}
+N.~Arkani-Hamed, D.~Baumann, A.~Hillman, A.~Joyce, H.~Lee and G.~L.~Pimentel,
+\textit{``{Kinematic Flow and the Emergence of Time}''},
+\texttt{\arxivref{2312.05300}{arxiv:2312.05300}}.
+
+\bibitem{Baumann:2024mvm}
+D.~Baumann, H.~Goodhew and H.~Lee,
+\textit{``{Kinematic Flow for Cosmological Loop Integrands}''},
+\texttt{\arxivref{2410.17994}{arxiv:2410.17994}}.
+
+\bibitem{Baumann:2025qjx}
+D.~Baumann, H.~Goodhew, A.~Joyce, H.~Lee, G.~L.~Pimentel and T.~Westerdijk,
+\textit{``{Geometry of Kinematic Flow}''},
+\texttt{\arxivref{2504.14890}{arxiv:2504.14890}}.
+
+\bibitem{Fan:2024iek}
+B.~Fan and Z.-Z.~Xianyu,
+\textit{``{Cosmological amplitudes in power-law FRW universe}''},
+\textsf{\doiref{10.1007/JHEP12(2024)042}{JHEP~2412,~042~(2024)}},
+\texttt{\arxivref{2403.07050}{arxiv:2403.07050}}.
+
+\bibitem{Grimm:2024mbw}
+T.~W.~Grimm, A.~Hoefnagels and M.~van~Vliet,
+\textit{``{Structure and complexity of cosmological correlators}''},
+\textsf{\doiref{10.1103/PhysRevD.110.123531}{Phys.~Rev.~D~110,~123531~(2024)}},
+\texttt{\arxivref{2404.03716}{arxiv:2404.03716}}.
+
+\bibitem{He:2024olr}
+S.~He, X.~Jiang, J.~Liu, Q.~Yang and Y.-Q.~Zhang,
+\textit{``{Differential equations and recursive solutions for cosmological
+  amplitudes}''},
+\textsf{\doiref{10.1007/JHEP01(2025)001}{JHEP~2501,~001~(2025)}},
+\texttt{\arxivref{2407.17715}{arxiv:2407.17715}}.
+
+\bibitem{Benincasa:2024ptf}
+P.~Benincasa, G.~Brunello, M.~K.~Mandal, P.~Mastrolia and F.~Vaz\~ao,
+\textit{``{One-loop corrections to the Bunch-Davies wave function of the
+  universe}''},
+\textsf{\doiref{10.1103/PhysRevD.111.085016}{Phys.~Rev.~D~111,~085016~(2025)}},
+\texttt{\arxivref{2408.16386}{arxiv:2408.16386}}.
+
+\bibitem{Hang:2024xas}
+Y.~Hang and C.~Shen,
+\textit{``{A Note on Kinematic Flow and Differential Equations for Two-Site
+  One-Loop Graph in FRW Spacetime}''},
+\texttt{\arxivref{2410.17192}{arxiv:2410.17192}}.
+
+\bibitem{Fevola:2024nzj}
+C.~Fevola, G.~L.~Pimentel, A.-L.~Sattelberger and T.~Westerdijk,
+\textit{``{Algebraic Approaches to Cosmological Integrals}''},
+\texttt{\arxivref{2410.14757}{arxiv:2410.14757}}.
+
+\bibitem{Capuano:2025ehm}
+M.~Capuano, L.~Ferro, T.~Lukowski and A.~Palazio,
+\textit{``{Canonical Differential Equations for Cosmology from Positive
+  Geometries}''},
+\texttt{\arxivref{2505.14609}{arxiv:2505.14609}}.
+
+\bibitem{Arkani-Hamed:2017fdk}
+N.~Arkani-Hamed, P.~Benincasa and A.~Postnikov,
+\textit{``{Cosmological Polytopes and the Wavefunction of the Universe}''},
+\texttt{\arxivref{1709.02813}{arxiv:1709.02813}}.
+
+\bibitem{Arkani-Hamed:2018bjr}
+N.~Arkani-Hamed and P.~Benincasa,
+\textit{``{On the Emergence of Lorentz Invariance and Unitarity from the
+  Scattering Facet of Cosmological Polytopes}''},
+\texttt{\arxivref{1811.01125}{arxiv:1811.01125}}.
+
+\bibitem{Benincasa:2024leu}
+P.~Benincasa and G.~Dian,
+\textit{``{The Geometry of Cosmological Correlators}''},
+\textsf{\doiref{10.21468/SciPostPhys.18.3.105}{SciPost~Phys.~18,~105~(2025)}},
+\texttt{\arxivref{2401.05207}{arxiv:2401.05207}}.
+
+\bibitem{Arkani-Hamed:2024jbp}
+N.~Arkani-Hamed, C.~Figueiredo and F.~Vaz\~ao,
+\textit{``{Cosmohedra}''},
+\texttt{\arxivref{2412.19881}{arxiv:2412.19881}}.
+
+\bibitem{Glew:2025otn}
+R.~Glew and T.~Lukowski,
+\textit{``{Amplitubes: graph cosmohedra}''},
+\textsf{\doiref{10.1007/JHEP09(2025)074}{JHEP~2509,~074~(2025)}},
+\texttt{\arxivref{2502.17564}{arxiv:2502.17564}}.
+
+\bibitem{Fomin:2001mwn}
+S.~Fomin and A.~Zelevinsky,
+\textit{``{Cluster algebras I: Foundations}''},
+\texttt{\arxivref{math/0104151}{math/0104151}}.
+
+\bibitem{williams2013clusteralgebrasintroduction}
+L.~K.~Williams,
+\textit{``Cluster algebras: an introduction''},
+\texttt{\arxivref{1212.6263}{arxiv:1212.6263}},
+\href{https://arxiv.org/abs/1212.6263}{\texttt{https://arxiv.org/abs/1212.6263}}.
+
+\bibitem{Fomin:2016caz}
+S.~Fomin, L.~Williams and A.~Zelevinsky,
+\textit{``{Introduction to Cluster Algebras. Chapters 1-3}''},
+\texttt{\arxivref{1608.05735}{arxiv:1608.05735}}.
+
+\bibitem{Golden:2013xva}
+J.~Golden, A.~B.~Goncharov, M.~Spradlin, C.~Vergu and A.~Volovich,
+\textit{``{Motivic Amplitudes and Cluster Coordinates}''},
+\textsf{\doiref{10.1007/JHEP01(2014)091}{JHEP~1401,~091~(2014)}},
+\texttt{\arxivref{1305.1617}{arxiv:1305.1617}}.
+
+\bibitem{Drummond:2017ssj}
+J.~Drummond, J.~Foster and {\"O}.~G{\"u}rdo{\u{g}}an,
+\textit{``{Cluster Adjacency Properties of Scattering Amplitudes in $N=4$
+  Supersymmetric Yang-Mills Theory}''},
+\textsf{\doiref{10.1103/PhysRevLett.120.161601}{Phys.~Rev.~Lett.~120,~161601~(2018)}},
+\texttt{\arxivref{1710.10953}{arxiv:1710.10953}}.
+
+\bibitem{Steinmann:1960soa}
+O.~Steinmann,
+\textit{``Uber den Zusammenhang zwischen den Wightmanfunktionen und den
+  retardierten Kommutatoren''},
+\textsf{Helv.~Physica~Acta~33,~257~(1960)}.
+
+\bibitem{Steinmann:1960sob}
+O.~Steinmann,
+\textit{``Wightman-Funktionen und retardierten Kommutatoren. II''},
+\textsf{Helv.~Physica~Acta~33,~347~(1960)}.
+
+\bibitem{Drummond:2018dfd}
+J.~Drummond, J.~Foster and {\"O}.~G{\"u}rdo{\u{g}}an,
+\textit{``{Cluster adjacency beyond MHV}''},
+\textsf{\doiref{10.1007/JHEP03(2019)086}{JHEP~1903,~086~(2019)}},
+\texttt{\arxivref{1810.08149}{arxiv:1810.08149}}.
+
+\bibitem{Mago:2019waa}
+J.~Mago, A.~Schreiber, M.~Spradlin and A.~Volovich,
+\textit{``{Yangian invariants and cluster adjacency in $ \mathcal{N} $ = 4
+  Yang-Mills}''},
+\textsf{\doiref{10.1007/JHEP10(2019)099}{JHEP~1910,~099~(2019)}},
+\texttt{\arxivref{1906.10682}{arxiv:1906.10682}}.
+
+\bibitem{Even-Zohar:2023del}
+C.~Even-Zohar, T.~Lakrec, M.~Parisi, R.~Tessler, M.~Sherman-Bennett and
+  L.~Williams,
+\textit{``{Cluster algebras and tilings for the m=4 amplituhedron}''},
+\texttt{\arxivref{2310.17727}{arxiv:2310.17727}}.
+
+\bibitem{XuMazloumi2025}
+X.~Xu and P.~Mazloumi,
+\textit{``{Cluster algebras for cosmological correlators}''}.
+
+\bibitem{Hillman:2019wgh}
+A.~Hillman,
+\textit{``{Symbol Recursion for the dS Wave Function}''},
+\texttt{\arxivref{1912.09450}{arxiv:1912.09450}}.
+
+\bibitem{Glew:2025ugf}
+R.~Glew,
+\textit{``{Wavefunction coefficients from Amplitubes}''},
+\texttt{\arxivref{2503.13596}{arxiv:2503.13596}}.
+
+\bibitem{Arkani-Hamed:2020tuz}
+N.~Arkani-Hamed, S.~He and T.~Lam,
+\textit{``{Cluster Configuration Spaces of Finite Type}''},
+\textsf{\doiref{10.3842/SIGMA.2021.092}{SIGMA~17,~092~(2021)}},
+\texttt{\arxivref{2005.11419}{arxiv:2005.11419}}.
+
+\bibitem{Parker:2015cia}
+D.~Parker, A.~Scherlis, M.~Spradlin and A.~Volovich,
+\textit{``{Hedgehog bases for A$_{n}$ cluster polylogarithms and an application
+  to six-point amplitudes}''},
+\textsf{\doiref{10.1007/JHEP11(2015)136}{JHEP~1511,~136~(2015)}},
+\texttt{\arxivref{1507.01950}{arxiv:1507.01950}}.
+
+\bibitem{Chicherin:2020umh}
+D.~Chicherin, J.~M.~Henn and G.~Papathanasiou,
+\textit{``{Cluster algebras for Feynman integrals}''},
+\textsf{\doiref{10.1103/PhysRevLett.126.091603}{Phys.~Rev.~Lett.~126,~091603~(2021)}},
+\texttt{\arxivref{2012.12285}{arxiv:2012.12285}}.
+
+\bibitem{Brown:2009qja}
+F.~C.~S.~Brown,
+\textit{``{Multiple zeta values and periods of moduli spaces M 0 ,n ( R )}''},
+\textsf{Annales~Sci.~Ecole~Norm.~Sup.~42,~371~(2009)},
+\texttt{\arxivref{math/0606419}{math/0606419}}.
+
+\bibitem{Bogner:2014mha}
+C.~Bogner and F.~Brown,
+\textit{``{Feynman integrals and iterated integrals on moduli spaces of curves
+  of genus zero}''},
+\textsf{\doiref{10.4310/CNTP.2015.v9.n1.a3}{Commun.~Num.~Theor.~Phys.~09,~189~(2015)}},
+\texttt{\arxivref{1408.1862}{arxiv:1408.1862}}.
+
+\bibitem{Brown:2013qva}
+F.~Brown,
+\textit{``{Iterated integrals in quantum field theory}''},
+in: \textit{``{6th Summer School on Geometric and Topological Methods for
+  Quantum Field Theory}''},
+188--240p.
+
+\bibitem{RADFORD1979432}
+D.~E.~Radford,
+\textit{``A natural ring basis for the shuffle algebra and an application to
+  group schemes''},
+\textsf{\doiref{https://doi.org/10.1016/0021-8693(79)90171-6}{Journal~of~Algebra~58,~432~(1979)}},
+\href{https://www.sciencedirect.com/science/article/pii/0021869379901716}{\texttt{https://www.sciencedirect.com/science/article/pii/0021869379901716}}.
+
+\bibitem{Weinzierl:2022eaz}
+S.~Weinzierl,
+\textit{``{Feynman Integrals. A Comprehensive Treatment for Students and
+  Researchers}''},
+Springer (2022).
+
+\bibitem{Duhr:2012fh}
+C.~Duhr,
+\textit{``{Hopf algebras, coproducts and symbols: an application to Higgs boson
+  amplitudes}''},
+\textsf{\doiref{10.1007/JHEP08(2012)043}{JHEP~1208,~043~(2012)}},
+\texttt{\arxivref{1203.0454}{arxiv:1203.0454}}.
+
+\bibitem{DUVAL1988255}
+J.-P.~Duval,
+\textit{``Génération d'une section des classes de conjugaison et arbre des
+  mots de Lyndon de longueur bornée''},
+\textsf{\doiref{https://doi.org/10.1016/0304-3975(88)90113-2}{Theoretical~Computer~Science~60,~255~(1988)}},
+\href{https://www.sciencedirect.com/science/article/pii/0304397588901132}{\texttt{https://www.sciencedirect.com/science/article/pii/0304397588901132}}.
+
+\end{thebibliography}
