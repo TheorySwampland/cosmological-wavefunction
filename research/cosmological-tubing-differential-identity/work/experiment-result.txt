@@ -1,0 +1,450 @@
+PASS single_vertex: 1 vertices, 1 tubes
+PASS root_three_vertices: 3 vertices, 1 tubes
+PASS two_vertex_chain: 2 vertices, 2 tubes
+PASS three_vertex_chain: 3 vertices, 3 tubes
+PASS three_vertex_branch: 3 vertices, 3 tubes
+PASS four_vertex_chain: 4 vertices, 4 tubes
+PASS four_vertex_nested_branch: 4 vertices, 4 tubes
+PASS four_vertex_branch: 4 vertices, 4 tubes
+PASS five_vertex_double_branch: 5 vertices, 5 tubes
+PASS five_vertex_mixed_region: 5 vertices, 3 tubes
+PASS six_vertex_forest: 6 vertices, 6 tubes
+{
+  "arithmetic": "exact rational",
+  "result": [
+    {
+      "case": "single_vertex",
+      "n": 1,
+      "tubes": [
+        [
+          0
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        }
+      ]
+    },
+    {
+      "case": "root_three_vertices",
+      "n": 3,
+      "tubes": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 1,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 2,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        }
+      ]
+    },
+    {
+      "case": "two_vertex_chain",
+      "n": 2,
+      "tubes": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 1,
+          "reachable": 2,
+          "nonzero_coefficients": {}
+        }
+      ]
+    },
+    {
+      "case": "three_vertex_chain",
+      "n": 3,
+      "tubes": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 1,
+          "reachable": 2,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 2,
+          "reachable": 3,
+          "nonzero_coefficients": {}
+        }
+      ]
+    },
+    {
+      "case": "three_vertex_branch",
+      "n": 3,
+      "tubes": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 1,
+          "reachable": 4,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 2,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        }
+      ]
+    },
+    {
+      "case": "four_vertex_chain",
+      "n": 4,
+      "tubes": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 1,
+          "reachable": 2,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 2,
+          "reachable": 3,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 3,
+          "reachable": 4,
+          "nonzero_coefficients": {}
+        }
+      ]
+    },
+    {
+      "case": "four_vertex_nested_branch",
+      "n": 4,
+      "tubes": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 1,
+          "reachable": 4,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 2,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 3,
+          "reachable": 5,
+          "nonzero_coefficients": {}
+        }
+      ]
+    },
+    {
+      "case": "four_vertex_branch",
+      "n": 4,
+      "tubes": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 1,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 2,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 3,
+          "reachable": 8,
+          "nonzero_coefficients": {}
+        }
+      ]
+    },
+    {
+      "case": "five_vertex_double_branch",
+      "n": 5,
+      "tubes": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 1,
+          "reachable": 2,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 2,
+          "reachable": 9,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 3,
+          "reachable": 2,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 4,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        }
+      ]
+    },
+    {
+      "case": "five_vertex_mixed_region",
+      "n": 5,
+      "tubes": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 1,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 2,
+          "reachable": 4,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 3,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 4,
+          "reachable": 4,
+          "nonzero_coefficients": {}
+        }
+      ]
+    },
+    {
+      "case": "six_vertex_forest",
+      "n": 6,
+      "tubes": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3
+        ]
+      ],
+      "vertices": [
+        {
+          "v": 0,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 1,
+          "reachable": 4,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 2,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 3,
+          "reachable": 1,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 4,
+          "reachable": 2,
+          "nonzero_coefficients": {}
+        },
+        {
+          "v": 5,
+          "reachable": 3,
+          "nonzero_coefficients": {}
+        }
+      ]
+    }
+  ]
+}
