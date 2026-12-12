@@ -14,7 +14,7 @@
 
 * 工作限本单元。原探索单元和 research-atlas-comparator 作为只读参考。临时 Lean 草稿及辅助程序放在 `draft/`。
 * 允许在本单元内编辑、验证并分批提交。保留其他工作，勿推送或变更远端。
-* 使用 elan 与 Lake，设置 `LEAN_NUM_THREADS=2`。通过 `output/.lake/package-overrides.json` 复用同版本 mathlib 及其依赖，以增量方式构建。
+* 使用 elan 与 Lake，设置 `LEAN_NUM_THREADS=1`。通过 `output/.lake/package-overrides.json` 复用同版本 mathlib 及其依赖，以增量方式构建。
 
 ## 证明推进
 
