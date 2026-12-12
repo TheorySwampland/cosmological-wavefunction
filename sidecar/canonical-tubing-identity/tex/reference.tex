@@ -1,0 +1,95 @@
+\marktopic{\bi{参考文献}{References}}
+\bi{%
+  \lead{其他相关结果}
+  对偶多面体的管族三角剖分~\cite{triangulation}、两点图任意圈阶的移位树分解~\cite{two}、图余作用与近 de Sitter 符号公式~\cite{coaction,symbol}，分别处理几何分解、特定顶点数的系数和解析结构。
+  MadStree~\cite{mad} 实现了分部积分约化和主积分计算。
+  要从这些结果得到定理~\ref{thm:main}，仍需验证原定向下每个有理子式的等式。
+}{%
+  \lead{Further context.}
+  Tubing triangulations of a dual polytope~\cite{triangulation}, the two-site shifted-tree decomposition at all loop orders~\cite{two}, graphical coactions and near-de Sitter symbol formulas~\cite{coaction,symbol} concern distinct geometric or analytic data.
+  MadStree~\cite{mad} implements integration-by-parts reduction and evaluation of master integrals.
+  A deduction from these results would still need to identify every rational minor in Theorem~\ref{thm:main}.
+}
+
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\begingroup
+\small
+\begin{thebibliography}{99}
+  \setlength{\itemsep}{4pt}
+  \setlength{\parsep}{0pt}
+  \raggedright
+  \bibitem{cflp}
+    M.~Capuano, L.~Ferro, T.~Łukowski and A.~Palazio.
+    \emph{Canonical Differential Equations for Cosmology from Positive Geometries}.
+    \arxiv{2505.14609v2} (2025), §§2.2, 3.2--3.5.
+    \sourcepair.
+
+  \bibitem{atlas}
+    \emph{Theoretical Physics Research Atlas}, problem~100.
+    \emph{Canonical tubing differential identity for cosmological wavefunctions} (23 October 2026).
+    \bi{随附的 Lean 题面和定义见}{Accompanying Lean statement and definitions in}
+    \code{Challenge.lean}\bi{、}{ and }\code{Definition.lean}.
+
+  \bibitem{draft}
+    \emph{Proof of the canonical tubing differential identity}.
+    \bi{早期数学手稿（2026），式 (1)--(13)。版本号见所附源码对照，所需论证均在本文给出。}{Earlier mathematical manuscript (2026), equations (1)--(13). The companion source record identifies the revision. All required arguments are given here.}
+
+  \bibitem{cluster}
+    M.~Capuano, L.~Ferro, T.~Łukowski and A.~Palazio.
+    \emph{Cosmology meets cluster algebra}.
+    \arxiv{2512.14859v2} (2026), §3.
+
+  \bibitem{geometry}
+    D.~Baumann, H.~Goodhew, A.~Joyce, H.~Lee, G.~L.~Pimentel and T.~Westerdijk.
+    \emph{Geometry of Kinematic Flow}.
+    \href{https://doi.org/10.1007/JHEP05(2026)211}{JHEP \textbf{05} (2026) 211}.
+    \arxiv{2504.14890v2}.
+
+  \bibitem{loop}
+    D.~Baumann, H.~Goodhew and H.~Lee.
+    \emph{Kinematic Flow for Cosmological Loop Integrands}.
+    \arxiv{2410.17994v1} (2024).
+
+  \bibitem{cuts}
+    R.~Glew and A.~Pokraka.
+    \emph{Kinematic flow from the flow of cuts}.
+    \arxiv{2508.11568v1} (2025), §§3--5, Appendix~B.
+
+  \bibitem{dual}
+    R.~Glew and F.~Vazão.
+    \emph{Flowing down the dual cosmological polytope}.
+    \arxiv{2612.00132v1} (2026), \paperlink{pdf/2612.00132v1\#page=5}{§IV, (28), (31), (33)}.
+
+  \bibitem{mathlib}
+    The Mathlib Community.
+    \emph{Mathlib 4}.
+    \href{https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8}{Revision \code{31ce06ea}}.
+    \href{https://github.com/leanprover/lean4/tree/0b77e12952ad39077d80d8bd6b66d601f225c321}{Lean 4.37.0-rc1} (2026).
+
+  \bibitem{triangulation}
+    A.~Birkemeyer, T.~Donzelmann, M.~Fink and M.~Juhnke.
+    \emph{On cosmological polytopes, their canonical forms and their duals}.
+    \arxiv{2603.03894v1} (2026).
+
+  \bibitem{two}
+    Y.~Hang and C.~Shen.
+    \emph{From Trees to All Loops: The Combinatorial Geometry of Two-Site Cosmological Wavefunctions}.
+    \arxiv{2605.30797v2} (2026).
+
+  \bibitem{coaction}
+    A.~McLeod, A.~Pokraka and L.~Ren.
+    \emph{A Graphical Coaction for FRW Wavefunction Coefficients}.
+    \arxiv{2603.25703v2} (2026).
+
+  \bibitem{symbol}
+    A.~J.~McLeod, A.~Pokraka and L.~Ren.
+    \emph{An Exact Formula for Near-de Sitter Wavefunction Symbols}.
+    \arxiv{2612.00489v1} (2026).
+
+  \bibitem{mad}
+    J.~Chen, Y.-X.~Tao, X.~Wang and D.~Zhang.
+    \emph{MadStree: automated evaluation of tree-level de Sitter correlators}.
+    \arxiv{2610.28526v2} (2026).
+\end{thebibliography}
+\endgroup

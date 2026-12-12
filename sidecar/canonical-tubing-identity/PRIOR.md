@@ -29,7 +29,7 @@ The paper's §3.3 gives local logarithmic manipulations and reports the region p
 | Object | Equation (31) attaches a twisted Laplace integral over a dual normal cone, with inequalities imposed by step functions. | The chosen representative is a wedge of $n$ logarithmic ratios in the original coordinates. The leading form adds one row. |
 | Operation | Differentiation and integration by parts yield (33). Merger boundaries contribute and deletion boundaries vanish in the convergence region. | The equality holds for every ordered $(n+1)$-tuple before integration. A repeated row or a signed pair of determinants gives the local zero. No boundary is used. |
 
-增广图上的合并和删汇管，与本题删去一个子管而保留全部后代，是不同的运算。即使两边最终给出相同的某些运动学字母，也仍需把两组代表元逐项对应并控制积分映射的核。第 V 节另提出旗标符号公式。不能把式 (33) 或该符号公式直接引作式 (52) 的证明。
+增广图上合并分划块或删除对应于汇点的块，与本题删去一个直接子管而保留全部后代，是不同的运算。即使两边最终给出相同的某些运动学字母，也仍需把两组代表元逐项对应并控制积分映射的核。第 V 节另提出旗标符号公式。不能把式 (33) 或该符号公式直接引作式 (52) 的证明。
 
 ## Literature and code · 文献与配套代码
 

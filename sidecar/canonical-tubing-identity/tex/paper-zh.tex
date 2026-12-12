@@ -1,0 +1,549 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newif\ifChinese
+\Chinesetrue
+\newcommand{\TitleText}{宇宙学波函数中的典范管族微分恒等式}
+\newcommand{\SubjectText}{无自环多重图上的行列式证明及其 Lean 4 形式化}
+\newcommand{\RunningTitle}{典范管族微分恒等式}
+\input{style}
+\input{notation}
+
+\begin{document}
+\openingtitle{宇宙学波函数中的典范管族微分恒等式}
+
+\begin{summarytext}
+Capuano、Ferro、Łukowski 和 Palazio 给出了一个公式，把顶点变量的对数微分与切管族形式的外积 $\DL x_v\wedge\muH_\tau$ 写成按区域求和的形式。
+本文对任意有限连通无自环多重图证明该公式，允许带标签的平行边和任意切边方式。
+等式在积分前的整个有理外代数中成立。
+证明分两步。
+删去一个子管时，原先归属于它的每个顶点行都减去同一个一形式。
+以该一形式为首行，删与不删所得的行列式相等，带符号的两项恰好抵消。
+再对后代管构成的偏序集上的序理想作容斥，便恢复初始管族的形式。
+文中逐步说明这一证明与 Lean~4 形式化的对应，并列出导出周期方程还需满足的分析条件。
+\end{summarytext}
+
+\section{为什么要保留全部微分方向}\label{sec:why}
+
+在幂律 Friedmann--Robertson--Walker 宇宙中，共形耦合标量场的波函数有一种积分表示，把每个顶点能量 $X_i$ 平移为 $X_i+x_i$~\cite[PDF 式 (2.4)]{cflp}。
+其中 $x_i$ 是积分变量，$X_i$ 与边能量 $Y_e$ 是运动学变量。
+积分所得函数满足的微分方程，通常只能反映原对数形式的一部分信息。
+
+单个顶点就能说明这一点。
+用 $\DD$ 表示对\emph{全部}变量取微分。
+设 $x=x_1$，$X=X_1$，图中没有边。
+唯一的管族给出 $\muH=\DL((X+x)/x)$，直接展开得
+\begin{equation}\label{eq:point}
+  \DL x\wedge\muH
+  =\frac{\dd x\wedge\dd X}{x(X+x)}
+  =\DL X\wedge\muH .
+\end{equation}
+如果从一开始就固定 $X$，等式两边都会变为零。
+有多个顶点时，即使允许运动学变量变化，取积分所需的双次数分量也会丢掉某些非零系数。
+第~\ref{sec:statement} 节将算出其中一个。
+
+本文考察 Capuano、Ferro、Łukowski 和 Palazio 给出的显式公式~\cite{cflp}，即 \sourcepair。
+我们采用《理论物理研究图谱》（Theoretical Physics Research Atlas）第 100 题~\cite{atlas} 规定的全微分约定和图的范围。
+图与能量的定义、各个对数因子和待证的删管公式均来自上述来源。
+本文要证明两层求和对所有允许的图和管族都成立，包括非极大管族。
+
+难点在于，删除一个管既会改变一些顶点的因子，也会改变下一步的区域变量。
+我们先固定当前区域，对一次同时删除的所有选择求交替和，再按已删管的集合整理所有递归可达的状态。
+跨状态的消去要求首行相同。
+因此先以 $\DL x_v$ 为共同首行展开，再用局部计算逐项换成当前区域的对数微分。
+
+这一点也解释了本题与物理应用的关系。
+即使在另一组基底上已知任意图的周期方程，指定有理代表元之间的等式仍需证明。
+第~\ref{sec:period} 节将指出积分和边界条件具体在哪一步介入。
+
+\clearpage
+\section{切管族与能量}\label{sec:setting}
+
+\subsection{独立坐标}
+
+设 $G=(V,E)$ 为有限连通无向多重图，无自环，顶点集按 $V=\{1,\ldots,n\}$ 排序，$n\geq1$。
+$m$ 条边各有独立的标签。
+允许圈和平行边，也允许只有一个顶点且没有边的图。
+记
+\begin{equation}\label{eq:field}
+  \KG=\CC\bigl(x_1,\ldots,x_n,X_1,\ldots,X_n,(Y_e)_{e\in E}\bigr),
+  \qquad \Omega^\bullet=\Omega^\bullet_{\KG/\CC}.
+\end{equation}
+各变量代数独立，不施加在壳关系、动量守恒、正性条件或射影等价。
+对 $f\in\KG^\times$，记 $\DL f=(\DD f)/f$，其中全微分为
+\begin{equation}\label{eq:total}
+  \DD=\dx+\dk
+  =\sum_{i=1}^{n}\left(\dd x_i\,\partial_{x_i}+\dd X_i\,\partial_{X_i}\right)
+      +\sum_{e\in E}\dd Y_e\,\partial_{Y_e}.
+\end{equation}
+这样定义的对数微分是有理一形式，无须选取对数分支。
+
+\subsection{固定切边方式}
+
+任取\emph{保留}的边标签集 $r\subseteq E$。
+切边后得到生成子图 $(V,r)$，孤立顶点也保留下来。
+一个\emph{管}（tube）$T$ 是 $(V,r)$ 某个连通分量的非空连通诱导子图。
+我们也用 $T$ 表示其顶点集。
+给定 $r$，管内所有带标签的边可由 $E_r(T)=\{e\in r:e\text{ 的两个端点都在 }T\text{ 中}\}$ 恢复。
+
+\begin{definition}[切管族]\label{def:cut}
+切管族（$c$-tubing）$\tau$ 是由这些管组成的集合，包含每个连通分量作为根管。
+任意两个管，或者其中一个包含另一个，或者顶点集不交。
+在不交的情形，两管之间不能有保留的边相连。
+\end{definition}
+
+记所有切边方式下的切管族全体为 $\mathcal C_G$，并记 $n_\tau=|\tau|$。
+所有根管的边集之并恰好恢复 $r$，故切边方式不另计重数。
+上述定义采用文献~\cite[第 2.2 节]{cflp} 的无自环版本。
+此后每次删管都保持 $G$ 和 $r$ 不变。
+管的能量及其平移为
+\begin{equation}\label{eq:energy}
+  H_T=\sum_{i\in T}\left(X_i+
+    \sum_{\substack{e\in E\setminus E_r(T)\\e\text{ 与 }i\text{ 关联}}}Y_e\right),
+  \qquad h_T=\wt{T}=H_T+\sum_{i\in T}x_i .
+\end{equation}
+这里按原图 $G$ 的关联关系逐个端点计数。
+被切去的一条边若两个端点都在 $T$ 中，就贡献 $2Y_e$。
+保留在管内的边贡献为零。
+
+\subsection{顶点所选的最小管}
+
+在当前管族 $\sigma$ 中，包含顶点 $i$ 的管构成非空有限链，记其最小元为 $q_\sigma(i)$。
+管 $T$ 的直接子管集 $\ch_\sigma(T)$ 由 $\sigma$ 中所有严格包含在 $T$ 内且对此性质极大的管组成。
+对指定顶点 $v$，记
+\begin{equation}\label{eq:region}
+  Q=q_\sigma(v),\qquad \Cs=\ch_\sigma(Q),\qquad
+  \Rs=H_Q-\sum_{S\in\Cs}H_S .
+\end{equation}
+$Q$ 的子管都不含 $v$，所以 $\partial_{X_v}\Rs=1$。
+又因 $i\in T$ 时 $\partial_{X_i}h_T=1$，下文用到的分母在 $\KG$ 中均非零。
+
+\clearpage
+\section{定理与一个混合系数}\label{sec:statement}
+
+记 $a_i=\DL x_i$，$b_T=\DL h_T$。
+对任一管族 $\rho$，在文献~\cite[PDF 式 (2.27)]{cflp} 的每个因子中取全微分，得到
+\begin{equation}\label{eq:mu}
+  \muH_\rho
+  =\bigwedge_{i=1}^{n}\DL\frac{h_{q_\rho(i)}}{x_i}
+  =\bigwedge_{i=1}^{n}(b_{q_\rho(i)}-a_i).
+\end{equation}
+这里先逐因子微分再作外积。
+即使多个顶点的最小管相同，也要保留各自的因子并按顶点顺序排列。
+
+\lead{外层求和}
+从 $\tau$ 本身出发。
+在当前管族 $\sigma$ 中，删去 $\Cs$ 的一个成员，保留它的全部真后代。
+重新确定直接子管后继续。
+所有可达状态组成集合 $\rr$。
+不同路径达到的同一状态只计一次。
+根管始终保留。
+
+\lead{内层求和}
+在 $\sigma$ 处只选一次 $A\subseteq\Cs$，同时删去 $A$ 的全部成员。
+所得集合为 $\ttdel=\{\sigma\setminus A:A\subseteq\Cs\}$。
+内外两层都允许不删。
+映射 $A\mapsto\rho=\sigma\setminus A$ 是单射，且 $|A|=n_\sigma-n_\rho$。
+
+\begin{theorem}[典范管族微分恒等式]\label{thm:main}
+对上述任意 $G,r,\tau$ 及任意 $v\in V$，在 $\Omega^{n+1}$ 中有
+\begin{equation}\label{eq:main}
+  \boxed{\displaystyle\principalidentity .}
+\end{equation}
+\end{theorem}
+每项的区域在同时删除\emph{之前}取值，顶点因子在删除\emph{之后}取值。
+等价地，这条等式在共同的非空 Zariski 开集上成立，该开集由所有实际用作分母的 $x_i,h_T,\Rs$ 均不为零给出。
+
+\subsection{沿纤维积分时丢失的系数}
+
+\noindent\begin{minipage}[c]{0.27\linewidth}
+  \centering\input{parallel}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.70\linewidth}
+保留边 $e$，切去平行边 $f$。
+取 $Q=\{1,2\}$，$S=\{2\}$，$\tau=\{Q,S\}$，$\rho=\{Q\}$，$v=1$。
+记 $Z=h_Q$，$W=h_S$，$R=R_{\tau,1}$。
+\end{minipage}
+\begin{equation}\label{eq:parallel}
+  H_Q=X_1+X_2+2Y_f,\quad H_S=X_2+Y_e+Y_f,\quad
+  R=X_1-Y_e+Y_f .
+\end{equation}
+式~\eqref{eq:main} 的右边为 $\DL R\wedge(\muH_\tau-\muH_\rho)+\DL H_Q\wedge\muH_\rho$。
+在有序方向组 $D=(\partial_{x_1},\partial_{X_2},\partial_{Y_f})$ 上，左边为
+\begin{equation}\label{eq:mixed}
+  \frac{1}{x_1}\det\begin{pmatrix}1/Z&2/Z\\ 1/W&1/W\end{pmatrix}
+  =\mixedanswer .
+\end{equation}
+限制到这三个方向，$b_Q$ 属于 $\DL H_Q$ 与 $a_1$ 张成的空间，且 $a_2$ 为零，故右边末项为零。
+另一项沿首行展开得
+\[
+ \frac{1}{R}\left[\left(\frac{1}{Z}-\frac{1}{x_1}\right)
+   \left(\frac{1}{W}-\frac{1}{Z}\right)+\frac{1}{Z^2}\right]
+   =\frac{x_1-Z+W}{R x_1 Z W}=\mixedanswer ,
+\]
+最后一步用到 $Z=x_1+R+W$。
+这是 $\dd x_1\wedge\dd X_2\wedge\dd Y_f$ 的系数。
+这一项的双次数为 $(1,2)$，不含 $\dd x_2$，投影到 $(2,1)$ 时便被舍去。
+\clearpage
+\section{一次同时删除}\label{sec:local}
+
+固定当前管族 $\sigma$，简记 $C=\Cs$。
+对 $T\in\sigma$，定义在 $T$ 处\emph{暴露}的顶点集
+\begin{equation}\label{eq:exposed}
+  \Es{T}=T\setminus\bigcup_{S\in\ch_\sigma(T)}S .
+\end{equation}
+由嵌套性和极大性，直接子管两两不交。
+由于 $\sigma$ 有限，每个满足 $U\subsetneq T$ 的 $U\in\sigma$ 都包含在 $T$ 的某个直接子管中。
+因此 $i\in\Es{T}$ 当且仅当 $q_\sigma(i)=T$。
+特别地，$v\in\Es{Q}$。
+
+\begin{lemma}[删管影响的行]\label{lem:delete}
+若 $A\subseteq C$，则
+\begin{equation}\label{eq:change}
+  q_{\sigma\setminus A}(i)=
+  \begin{cases}
+    Q,&q_\sigma(i)\in A,\\
+    q_\sigma(i),&q_\sigma(i)\notin A .
+  \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+原来的最小管若保留下来，就仍是最小管。
+若它被删，则它曾是 $Q$ 的直接子管。
+在包含 $i$ 的链上，它和 $Q$ 之间没有别的管，而 $Q$ 被保留。
+位于真后代中的顶点仍归属于原来的最小管。
+\end{proof}
+
+\subsection{让首行成为变量}
+
+从式~\eqref{eq:total} 的坐标方向中任取有序元组 $D=(D_0,\ldots,D_n)$，允许重复。
+对每个管族 $\rho$，定义 $\KG$ 上的线性泛函 $W_\rho:\Omega^1\to\KG$，
+\begin{equation}\label{eq:det}
+  W_\rho(z)=(z\wedge\muH_\rho)(D)=\detform .
+\end{equation}
+这里 $z(D_j)$ 表示一形式 $z$ 在方向 $D_j$ 上的取值。
+外积的行列式公式没有阶乘因子。
+列按 $D$ 排列，顶点行始终按标签递增排列。
+
+在固定的状态 $\sigma$ 处取带符号的和，
+\begin{equation}\label{eq:kappa}
+  \ks=\sum_{A\subseteq C}(-1)^{|A|}\muH_{\sigma\setminus A},
+  \qquad
+  \Ls(z)=(z\wedge\ks)(D)
+  =\sum_{A\subseteq C}(-1)^{|A|}W_{\sigma\setminus A}(z).
+\end{equation}
+关键在于，对于子管、母管以及母管的暴露顶点，有几种不同的首行会给出相同的 $\Ls$ 值。
+
+\begin{lemma}[首行替换]\label{lem:pair}
+以下两式各有自己的指标范围，
+\begin{equation}\label{eq:pair}
+  \Ls(b_S)=\Ls(b_Q)\quad(S\in C),\qquad
+  \Ls(b_Q)=\Ls(a_i)\quad(i\in\Es{Q}).
+\end{equation}
+即使 $C=\varnothing$，第二式仍然成立。
+\end{lemma}
+\begin{proof}
+为证第一式，取 $z=b_S-b_Q$，把 $A\subseteq C\setminus\{S\}$ 与 $A\cup\{S\}$ 配对。
+由式~\eqref{eq:change}，只有满足 $q_\sigma(i)=S$ 的行发生变化，且变化为
+\[
+  b_S-a_i\ \longmapsto\ (b_S-a_i)-(b_S-b_Q)=b_Q-a_i .
+\]
+从其余任意多行中分别减去第零行都不改变行列式。
+配对两项的符号相反，故 $\Ls(b_S-b_Q)=0$。
+为证第二式，取 $z=b_Q-a_i$，此时每一项的第零行与第 $i$ 行相同。
+\end{proof}
+
+\clearpage
+\section{区域变量的微分}\label{sec:region}
+
+各子管的能量之和未必等于母管能量。
+真正能随顶点分割而相加的是式~\eqref{eq:energy} 的\emph{平移量}。
+由于 $Q$ 是 $\Es{Q}$ 与各直接子管顶点集的不交并，有
+\begin{align}
+  \sum_{i\in Q}x_i&=\sum_{i\in\Es{Q}}x_i+
+      \sum_{S\in C}\sum_{i\in S}x_i,\notag\\
+  \Rs&=h_Q-\sum_{S\in C}h_S-\sum_{i\in\Es{Q}}x_i .
+  \label{eq:shift}
+\end{align}
+右边恰好涉及引理~\ref{lem:pair} 中的那些函数，它们的对数微分在 $\Ls$ 下取值相同。
+
+\begin{lemma}[局部恒等式]\label{lem:local}
+对每个状态 $\sigma$ 和每个有序方向组 $D$，有
+\begin{equation}\label{eq:local}
+  \Ls(a_v)=\Ls(\DL\Rs).
+\end{equation}
+\end{lemma}
+\begin{proof}
+固定 $b=b_Q$，对式~\eqref{eq:shift} 施加可加映射 $\delta_b(f)=\DD f-fb$。
+当 $f\neq0$ 时，$\delta_b(f)=f(\DL f-b)$，特别有 $\delta_b(h_Q)=0$。
+因此
+\begin{equation}\label{eq:delta}
+  \DD\Rs-\Rs b_Q
+  =-\sum_{S\in C} h_S(b_S-b_Q)
+   -\sum_{i\in\Es{Q}}x_i(a_i-b_Q) .
+\end{equation}
+再施加 $\Ls$。
+由式~\eqref{eq:pair} 及线性，右边两组求和都为零，得到
+\[
+  \Rs\bigl(\Ls(\DL\Rs)-\Ls(b_Q)\bigr)=0 .
+\]
+因为 $\partial_{X_v}\Rs=1$，可以在分式域中约去 $\Rs$。
+最后在式~\eqref{eq:pair} 的第二式取 $i=v$ 即可。
+这一论证也覆盖 $C=\varnothing$ 的情形，全程无须除以任何行列式。
+\end{proof}
+
+\subsection{外代数中的分块证明}
+
+早期数学原稿~\cite{draft} 从另一个角度解释了配对。
+把每个管的暴露顶点排成一块。
+对有序顶点集 $B$，记 $F_B(z)=\bigwedge_{i\in B}(z-a_i)$，空积为一。
+任取一种管的次序，块内按顶点递增排列。
+对所有 $A\subseteq C$，始终使用删除前的分块和块序。
+这样，顶点置换的符号 $\varepsilon$ 对每一项都相同。
+由多重线性和式~\eqref{eq:change}，
+\begin{equation}\label{eq:block}
+  \ks=\varepsilon\bigwedge_{T\in\sigma}
+  \begin{cases}
+     F_{\Es{T}}(b_T)-F_{\Es{T}}(b_Q), &T\in C,\\
+     F_{\Es{T}}(b_T),&T\notin C .
+  \end{cases}
+\end{equation}
+含两份 $z$ 的项都为零。
+设 $B=\{i_1<\cdots<i_k\}$ 且 $k>0$，把仅出现一次的 $z$ 移到最前面，得
+\[
+ F_B(z)=F_B(0)+z\wedge\sum_{j=1}^{k}(-1)^{j-1}
+     \bigwedge_{\substack{1\leq \ell\leq k\\ \ell\ne j}}(-a_{i_\ell}).
+\]
+于是 $(z-w)\wedge(F_B(z)-F_B(w))=0$，$B=\varnothing$ 时也成立。
+因此 $b_S-b_Q$ 与子管 $S$ 对应的差分块作外积为零。
+母管块中已有每个暴露顶点的因子 $b_Q-a_i$。
+这就再次得到式~\eqref{eq:pair}。
+行列式证明省去了选取块序的步骤。
+
+\clearpage
+\section{可达状态之间的消去}\label{sec:global}
+
+回到初始管族 $\tau$。
+$Q=q_\tau(v)$ 的真后代都不含 $v$，所以删管过程中 $Q$ 始终不变。
+令 $\mathcal P$ 为 $\tau$ 中 $Q$ 的全部真后代，按祖先在前的次序排列，
+\[
+  S\preceq T\quad\Longleftrightarrow\quad S\supseteq T .
+\]
+若集合 $I\subseteq\mathcal P$ 包含其中每个元素的全部前驱，就称 $I$ 为序理想。
+这里 $S$ 的严格前驱恰为满足 $S\subsetneq T\subsetneq Q$ 的管 $T\in\tau$。
+
+\begin{lemma}[可达性]\label{lem:ideal}
+可达状态恰好是 $\sigma_I=\tau\setminus I$，其中 $I$ 遍历 $\mathcal P$ 的序理想。
+在 $\sigma_I$ 处，$Q$ 的当前直接子管为 $\min(\mathcal P\setminus I)$。
+\end{lemma}
+\begin{proof}
+$S\in\mathcal P\setminus I$ 是 $Q$ 的直接子管，当且仅当 $S$ 与 $Q$ 之间已没有别的管。
+这正是剩余偏序中的极小性。
+从空理想出发，每删一个这样的管，已删理想就增加一个元素。
+反过来，若理想 $I$ 非空，从中取一个极大元 $S$。
+由归纳假设，较小理想 $I\setminus\{S\}$ 可达。
+此时 $S$ 的严格前驱均已删除，故 $S$ 是当前直接子管，可以删去。
+空理想对应初态。
+\end{proof}
+
+\begin{lemma}[任意权值的消去]\label{lem:cancel}
+设 $F$ 是定义在管族上、取值于交换环的任意函数，则
+\begin{equation}\label{eq:cancel}
+  \sum_{\sigma\in\rr}\ \sum_{A\subseteq\Cs}
+     (-1)^{|A|}F(\sigma\setminus A)=F(\tau).
+\end{equation}
+\end{lemma}
+\begin{proof}
+按最后得到的已删集合 $J=I\cup A$ 整理各对 $(I,A)$。
+由于 $A\subseteq\min(\mathcal P\setminus I)$，$J$ 也是理想。
+固定 $J$ 后，最后一步的全部可能性为
+\begin{equation}\label{eq:last}
+  A\subseteq\max J,\qquad I=J\setminus A .
+\end{equation}
+一方面，$A$ 中元素的严格后继不能在 $I$ 中，否则由理想性质，该元素本身也在 $I$ 中。
+它的严格后继也不能在 $A$ 中，因为 $A$ 的成员在 $I$ 外极小。
+另一方面，从 $J$ 中拿走任意一部分极大元，剩下的仍是理想。
+每个恢复的管的严格前驱均在 $J\setminus A$ 中，故恢复的管都是当前直接子管。
+因此映射 $(\sigma,A)\mapsto(\sigma\setminus A,A)$ 的逆为 $(\rho,A)\mapsto(\rho\cup A,A)$。
+
+这样，$F(\tau\setminus J)$ 的系数就是 $\sum_{A\subseteq\max J}(-1)^{|A|}$。
+当 $J=\varnothing$ 时系数为一。
+否则有限非空理想必有极大元，按是否选取其中一个极大元配对，和为零。
+此处按指标分组，不要求不同指标的权值不同。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} 的证明]
+固定 $D$，在式~\eqref{eq:cancel} 中取 $F(\rho)=W_\rho(a_v)$。
+先以共同首行展开，再逐项用局部恒等式，得到
+\begin{equation}\label{eq:finish}
+  W_\tau(a_v)=\sum_{\sigma\in\rr}\Ls(a_v)
+            =\sum_{\sigma\in\rr}\Ls(\DL\Rs).
+\end{equation}
+按式~\eqref{eq:kappa} 展开即得所需右边在 $D$ 上的值。
+取所有严格递增的坐标方向组即可读出每个外基系数，重复方向则给出重复列。
+故式~\eqref{eq:main} 在整个外代数中成立。
+\end{proof}
+\clearpage
+\section{分支例子与最后一步删除}\label{sec:branch}
+
+考虑未切边的路径 $1-5-3-2-4$，取 $v=2$ 和
+\[
+ Q=\{1,2,3,4,5\},\qquad S=\{1,3,5\},\qquad T=\{4\},\qquad U=\{5\}.
+\]
+令 $\tau=\{Q,S,T,U\}$。
+$Q$ 的直接子管是 $S,T$。
+管 $U$ 位于 $S$ 中，必须先删 $S$ 才能删 $U$。
+图~\ref{fig:branch} 给出这条路径和所有六种可能的已删集合。
+
+\begin{figure}[ht]
+  \centering
+  \input{branch}
+  \caption{左图按路径排列，外积则按标签 $1,2,3,4,5$ 排列。右图中每个箭头删除一个当前可删的管。到达最下方状态的路径有三条，这个状态只计一次。}
+  \label{fig:branch}
+\end{figure}
+
+按顶点标签顺序列出各自的最小管，删去 $S$ 前后分别为
+\[
+ (S,Q,S,T,U)\ \xrightarrow{\ \text{删去 }S\ }\ (Q,Q,Q,T,U).
+\]
+只有第 $1$ 和第 $3$ 行改变。
+第 $5$ 行仍取 $U$，此时 $U$ 已成为 $Q$ 的直接子管。
+以 $b_S-b_Q$ 为第零行，在第 $1$ 和第 $3$ 行分别减去它，就能看出两个行列式相等。
+$\tau$ 处的内层求和只有 $\varnothing,\{S\},\{T\},\{S,T\}$ 四种选择。
+$\{S,U\}$ 只能作为递归删除的累计结果出现。
+
+\subsection{按末态收集系数}
+
+这里的末态 $\rho$ 指内层同时删除后的管族，此时仍可能有管可删。
+令 $M_\rho=\max(\tau\setminus\rho)$，其中取极大元用祖先在前的次序。
+这些管就是按集合包含关系看极小的已删管。
+利用式~\eqref{eq:last} 的双射，可以直接读出式~\eqref{eq:main} 中每个末态的系数。
+将右边按末态分组得 $\sum_{\rho\in\rr}\lambda_{\rho,v}\wedge\muH_\rho$，其中
+\begin{equation}\label{eq:collect}
+  \lambda_{\rho,v}
+   =\sum_{A\subseteq M_\rho}(-1)^{|A|}\DL R_{\rho\cup A,v}
+   =\DL\left(\prod_{A\subseteq M_\rho}
+      R_{\rho\cup A,v}^{\,(-1)^{|A|}}\right).
+\end{equation}
+第二个等号来自 $\KG$ 中的对数微分乘法公式。
+这里只是重排原来的和，未假定这些形式线性无关。
+
+在本例取 $\rho=\{Q\}$。
+由于 $S$ 有一个已删的后代，所以 $M_\rho=\{T,U\}$。
+分别恢复 $\varnothing,\{T\},\{U\},\{T,U\}$，权值依次为 $+1,-1,-1,+1$。
+对共同首行，它们的和为零，这正是引理~\ref{lem:cancel} 中的消去。
+保留各自的区域变量后，得到
+\[
+  \lambda_{\{Q\},2}=\DL
+   \frac{H_Q(H_Q-H_T-H_U)}{(H_Q-H_T)(H_Q-H_U)} .
+\]
+由此可见，首行随 $\sigma$ 改变时，不能直接套用引理~\ref{lem:cancel}。
+
+\clearpage
+\section{从有理形式到周期}\label{sec:period}
+
+定理~\ref{thm:main} 讨论的是有理代表元。
+这里写出文献~\cite[第 3.2、3.4 节]{cflp} 的积分论证还需经过的一步。
+记 $[\eta]_{p,q}$ 为含 $p$ 个积分微分和 $q$ 个运动学微分的分量，把运动学微分放在左边。
+纤维取定向 $\dd x_1\wedge\cdots\wedge\dd x_n$。
+固定指数 $\alpha_i$，令
+\[
+  u=\prod_{i=1}^{n}x_i^{\alpha_i},\qquad
+  F_\rho=\int_\Gamma u[\muH_\rho]_{n,0}.
+\]
+
+\begin{statement}[附条件的周期方程]\label{st:period}
+在各相关区域变量均非零的运动学参数邻域内，所有 $F_\rho$ 共用一条固定积分链和 $u$ 的同一分支，或共用同一扭曲闭链及其局部系数。
+假设微分与积分可交换，积分链的移动没有额外贡献，且 $\int_\Gamma \dx([u\muH_\tau]_{n-1,1})=0$。
+假设相关积分收敛，或所取正则化保持上述等式并对运动学参数的函数线性。
+则
+\begin{equation}\label{eq:period}
+  \dk F_\tau=\sum_{v\in V}\alpha_v
+    \sum_{\sigma\in\rr}\dk\log\Rs
+      \sum_{A\subseteq\Cs}(-1)^{|A|} F_{\sigma\setminus A}.
+\end{equation}
+\end{statement}
+\begin{derivation}[推导]
+式~\eqref{eq:mu} 中每个因子都是闭形式，故 $\DD(u\muH_\tau)=u\sum_v\alpha_v a_v\wedge\muH_\tau$。
+另一方面，
+\[
+  [\DD(u\muH_\tau)]_{n,1}
+   =\dk[u\muH_\tau]_{n,0}+\dx[u\muH_\tau]_{n-1,1}.
+\]
+积分后第二项按假设为零。
+再取 $u\sum_v\alpha_v a_v\wedge\muH_\tau$ 的 $(n,1)$ 分量，并对每个 $v$ 使用式~\eqref{eq:main}。
+因为 $\Rs$ 与 $x$ 无关，与 $\DL\Rs$ 作外积时只有 $[\muH_{\sigma\setminus A}]_{n,0}$ 有贡献。
+这个运动学一形式已在左边，沿纤维积分不会引入额外符号，故得式~\eqref{eq:period}。
+\end{derivation}
+
+积分链、端点处理以及扭曲参数的解析延拓都需另行论证。
+特别是，舍去边界项后再令所有 $\alpha_i=0$，未必能恢复 de Sitter 的端点结果。
+文献~\cite[第 3 节]{cluster} 的 de Sitter $u$-管族方程保留了 $x_i=0$ 处的低维积分。
+
+\subsection{已有构造确定了什么}
+
+时间有序基底和带标记图已给出树图与圈被积函数的运动学流~\cite{geometry,loop}。
+Glew 和 Pokraka~\cite{cuts} 为切割构造了对数代表元，并由相对扭曲上同调和相交理论导出联络。
+Glew 和 Vazão~\cite[第 IV 节]{dual} 则以增广图的无环分划标记多面体的面。
+他们的式 (28) 给出两类操作对应的字母，一类是合并，另一类是删除在分划有向图中对应汇点的块。式 (31) 在对偶法锥上积分，式 (33) 由分部积分得到。
+在所取收敛域中，合并的边界有贡献，删除的边界贡献为零。
+在引理~\ref{lem:pair} 中，删与不删两项直接出现在积分前的行列式和中。
+即使能使相关周期相互对应，指定代表元之间的等式仍需证明。
+
+\clearpage
+\section{形式化定理与适用范围}\label{sec:formal}
+
+\subsection{内核实际核验的命题}
+
+Lean 定理 \code{canonical_tubing_identity} 沿用 Atlas 题面~\cite{atlas} 的定义，用有序坐标方向组上的取值来表示微分形式。
+顶点与边分别用 \code{Fin n} 和 \code{Fin m} 编号。
+文中标签为 $i$ 的顶点在 Lean 中的指标是 $i-1$，占行列式的第 $i$ 行。
+不交和 \code{Fin n} $\oplus$ (\code{Fin n} $\oplus$ \code{Fin m}) 区分 $x,X,Y$ 三类坐标。
+对任意长度为 $n+1$ 的方向元组，\code{wedgeCoefficient} 计算式~\eqref{eq:det} 的行列式。
+第零行是指定多项式的各偏导在分式域中除以该多项式所得的值。
+对每个方向组，等式两边在该组上的取值相等，正是式~\eqref{eq:finish} 末尾所用的判据。
+
+\begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\linewidth}{@{}l L L@{}}
+    \toprule
+    \textbf{模块}&\textbf{声明}&\textbf{数学步骤}\\
+    \midrule
+    \code{Definition}&\code{IsCutTubing}, \code{energy}, \code{wedgeCoefficient}&原始数据，式~\eqref{eq:energy}、\eqref{eq:det}\\
+    \code{Family}&\code{Cover.smallest_delete}&顶点行变化，式~\eqref{eq:change}\\
+    \code{Wedge}&\code{Cover.pair}, \code{Cover.kappa_vertex}&删留配对与重复行，式~\eqref{eq:pair}\\
+    \code{Energy}&\code{pderiv_region}, \code{Cover.region_eq_dressed}&区域非零与式~\eqref{eq:shift}\\
+    \code{Differential}&\code{Cover.local_identity}&施加 $\delta_b$ 并约去 $\Rs$，式~\eqref{eq:local}\\
+    \code{Removal}&\code{in_removal}, \code{lastLayer}&理想及极大元，式~\eqref{eq:last}\\
+    \code{Cancellation}&\code{regroup}, \code{cancel_removal}&指标双射与式~\eqref{eq:cancel}\\
+    \code{Solution}&\code{sum_kappa}, \code{canonical_tubing_identity}&展开与替换，式~\eqref{eq:finish}\\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+在式~\eqref{eq:kappa} 中，Lean 对象 \code{kappa} 对应的是与 $\ks$ 作外积并在 $D$ 上求值所得的泛函 $\Ls$。
+证明复用 Mathlib 的行列式行变换、有限求和、多项式偏导和分式域工具~\cite{mathlib}。
+原图连通性的假设保留在定理类型中。
+实际论证只用到从 \code{IsCutTubing} 提取的覆盖性与嵌套性。
+
+有理形式的证明还适用于由非空集合组成的任意有限层状覆盖。
+按式~\eqref{eq:energy} 平移时，可以任给 $H_T\in\KG$，只需假设所用 $h_T$ 和 $\Rs$ 非零，以取代偏导判据。
+周期论证则还用到区域变量与 $x$ 无关。
+这一推广和式~\eqref{eq:block}、\eqref{eq:collect}、\eqref{eq:period} 均不在形式化主定理之内。
+
+\subsection{核验记录与结论边界}
+
+主定理只依赖 \code{propext}、\code{Classical.choice} 和 \code{Quot.sound} 三条公理。
+核验使用 Lean~4.37.0-rc1 和 Mathlib 版本 \code{31ce06ea}。
+归档的 Comparator 重放复用依赖缓存，未启用沙箱，陈述比对、公理检查和六个检查器均通过。
+另一次独立构建没有题面文件。
+独立 Lean 检查还核对了边系数、分母非零及式~\eqref{eq:point} 的混合子式非零。
+平行边和分支例子均由本文手算。
+从形式陈述到物理约定的对应由上文的坐标论证给出。
+
+文献~\cite[PDF 式 (2.26)、(3.27)--(3.28)]{cflp} 的波函数展开与特征系统是另外的命题。
+本文未对空间圈动量作积分，未确定积分常数，也未断言周期收敛。
+
+\clearpage
+\input{reference}
+\end{document}

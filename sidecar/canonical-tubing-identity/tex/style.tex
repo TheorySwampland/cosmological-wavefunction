@@ -1,0 +1,147 @@
+% Shared XeLaTeX layout. Each main document selects its own language and title.
+\usepackage[a4paper,top=28mm,bottom=27mm,left=27.5mm,right=27.5mm,headheight=23pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{STIXTwoText-Regular.otf}[
+  BoldFont=STIXTwoText-Bold.otf,
+  ItalicFont=STIXTwoText-Italic.otf,
+  BoldItalicFont=STIXTwoText-BoldItalic.otf]
+\setsansfont{LibertinusSans-Regular.otf}[
+  BoldFont=LibertinusSans-Bold.otf,
+  ItalicFont=LibertinusSans-Italic.otf,Scale=1.01]
+\setmonofont{Inconsolatazi4-Regular.otf}[BoldFont=Inconsolatazi4-Bold.otf,Scale=0.98]
+\ifChinese
+  \usepackage{xeCJK}
+  \setCJKmainfont{FandolSong-Regular.otf}[
+    BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,
+    BoldItalicFont=FandolHei-Bold.otf,Script=Default]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf,Script=Default]
+  \setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
+  \xeCJKsetup{PunctStyle=kaiming,CheckSingle=true}
+\fi
+\newcommand{\bi}[2]{\ifChinese #1\else #2\fi}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{STIXTwoMath-Regular.otf}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{accent}{HTML}{006662}
+\definecolor{note}{HTML}{44596A}
+\definecolor{rulegray}{HTML}{AFBFC6}
+\definecolor{tint}{HTML}{EAF4F1}
+\definecolor{warm}{HTML}{943D22}
+\usepackage{booktabs,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{titlesec,fancyhdr}
+\usepackage{microtype}
+\usepackage[font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt]{caption}
+\usepackage[unicode,bookmarksnumbered=true,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={\TitleText},pdfauthor={},pdfsubject={\SubjectText},pdfkeywords={},pdfcreator={XeLaTeX},pdfdisplaydoctitle=true}
+\ifChinese
+  \hypersetup{pdflang=zh-CN}
+  \renewcommand{\figurename}{图}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\refname}{参考文献}
+\else
+  \hypersetup{pdflang=en}
+\fi
+
+% Use the local amsthm customization if present. The second branch keeps the
+% document buildable on an ordinary TeX Live installation with the same counters.
+\IfFileExists{yurie-thm.sty}{\usepackage{yurie-thm}}{
+  \usepackage{amsthm}
+  \newtheorem{definition}{Definition}[section]
+  \newtheorem{theorem}[definition]{Theorem}
+  \newtheorem{lemma}[definition]{Lemma}
+  \newtheorem{statement}[definition]{Statement}
+  \theoremstyle{remark}
+  \newtheorem*{remark}{Remark}
+  \newtheorem*{fact}{Fact}
+}
+\ifdefined\derivation\else
+  \newenvironment{derivation}[1][Derivation]{\begin{proof}[#1]}{\end{proof}}
+\fi
+\ifChinese
+  \patchcmd{\theorem}{{Theorem}}{{定理}}{}{\PackageError{article}{Cannot localize theorem}{}}
+  \patchcmd{\lemma}{{Lemma}}{{引理}}{}{\PackageError{article}{Cannot localize lemma}{}}
+  \patchcmd{\definition}{{Definition}}{{定义}}{}{\PackageError{article}{Cannot localize definition}{}}
+  \patchcmd{\remark}{{Remark}}{{注}}{}{\PackageError{article}{Cannot localize remark}{}}
+  \patchcmd{\fact}{{Fact}}{{事实}}{}{\PackageError{article}{Cannot localize fact}{}}
+  \patchcmd{\statement}{{Statement}}{{命题}}{}{\PackageError{article}{Cannot localize statement}{}}
+  \renewcommand{\proofname}{证明}
+\fi
+\makeatletter
+\renewcommand{\proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep=3pt plus 2pt\relax
+  \trivlist\item[\hskip\labelsep{\bfseries\color{ink}#1\ifChinese 。\else\@addpunct{.}\fi}]\ignorespaces}
+\makeatother
+\newcommand{\beforeclaim}{\par\addvspace{6pt}}
+\AddToHook{env/definition/before}{\beforeclaim}
+\AddToHook{env/lemma/before}{\beforeclaim}
+\AddToHook{env/theorem/before}{\beforeclaim}
+\AddToHook{env/statement/before}{\beforeclaim}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.1pt plus 0.7pt minus 0.5pt}
+\setlength{\emergencystretch}{1.2em}
+\ifChinese
+  \linespread{1.22}
+\else
+  \linespread{1.075}
+\fi
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}%
+  \setlength{\jot}{4pt}%
+}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=8000
+\allowdisplaybreaks[1]
+\setlength{\intextsep}{9pt plus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\textcolor{accent}{\thesection}}{0.65em}{}
+\titleformat{\subsection}{\color{ink}\large\bfseries}{\textcolor{accent}{\thesubsection}}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 1pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+\newcommand{\marktopic}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\marktopic{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{note}\RunningTitle}
+\fancyhead[R]{\sffamily\small\color{accent}\nouppercase{\leftmark}}
+\fancyfoot[C]{\color{ink}\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\color{rulegray}\hrule width \headwidth height \headrulewidth\vskip-\headrulewidth}
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyfoot[C]{\color{ink}\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\newcommand{\openingtitle}[1]{%
+  \thispagestyle{opening}%
+  \phantomsection\pdfbookmark[0]{\TitleText}{cover}%
+  {\centering\color{ink}\bfseries\fontsize{21.1}{26.5}\selectfont #1\par}%
+  \vspace{5pt}%
+  {\centering\textcolor{accent}{\rule{26mm}{0.85pt}}\par}%
+  \vspace{5pt}%
+}
+\newenvironment{summarytext}{%
+  \begin{list}{}{\setlength{\leftmargin}{1.35em}\setlength{\rightmargin}{1.35em}%
+    \setlength{\parsep}{3pt}\setlength{\topsep}{0pt}}\item[]\small
+    \textbf{\color{accent}\bi{摘要}{Abstract}}\enspace
+}{\end{list}\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\paperlink}[2]{\href{https://arxiv.org/#1}{#2}}
+\newcommand{\sourcepair}{\paperlink{html/2505.14609v2\#S3.E52}{HTML (52)}\bi{、}{, }\paperlink{pdf/2505.14609v2\#page=16}{PDF (3.24)}}
+\newcommand{\parafirst}[1]{{\color{accent}\sffamily\bfseries #1}\enspace}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}

@@ -1,0 +1,10 @@
+% A retained edge and a cut edge with the same endpoints.
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),
+    vertex/.style={circle,fill=ink,text=white,inner sep=0pt,minimum size=5.6mm,font=\small\bfseries}]
+  \draw[accent,line width=1.05pt] (0,0) to[bend left=32] node[above=1pt] {$e$} (2.55,0);
+  \draw[warm,dashed,line width=1.05pt] (0,0) to[bend right=32] node[below=1pt] {$f$} (2.55,0);
+  \node[vertex] at (0,0) {1};
+  \node[vertex] at (2.55,0) {2};
+  \draw[accent,line width=0.65pt,rounded corners=4pt] (2.13,-0.37) rectangle (2.97,0.37);
+  \node[accent,right] at (2.99,0) {$S$};
+\end{tikzpicture}

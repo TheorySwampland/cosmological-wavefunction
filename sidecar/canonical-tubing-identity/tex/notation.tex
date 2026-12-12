@@ -1,0 +1,30 @@
+% All exterior derivatives without an explicit restriction are total.
+\newcommand{\DD}{\mathfrak{D}}
+\newcommand{\DL}{\DD\log}
+\newcommand{\dx}{\mathrm{d}_{x}}
+\newcommand{\dk}{\mathrm{d}_{\mathrm{kin}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\KG}{K_{G}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rr}{\mathcal{R}_{\tau,v}}
+\newcommand{\ttdel}{\mathcal{T}_{\sigma,v}}
+\newcommand{\muH}{\widehat{\mu}}
+\newcommand{\Cs}{C_{\sigma}}
+\newcommand{\Rs}{R_{\sigma,v}}
+\newcommand{\Es}[1]{P_{\sigma}(#1)}
+\newcommand{\Ls}{L_{\sigma}}
+\newcommand{\ks}{\kappa_{\sigma,v}}
+\newcommand{\wt}[1]{\widetilde{H}_{#1}}
+\newcommand{\principalidentity}{%
+  \DL x_v\wedge\muH_{\tau}
+  =\sum_{\sigma\in\rr}\DL\Rs\wedge
+    \left(\sum_{A\subseteq\Cs}(-1)^{|A|}\muH_{\sigma\setminus A}\right)}
+\newcommand{\mixedanswer}{-\frac{1}{x_1 Z W}}
+\newcommand{\detform}{%
+  \det\begin{pmatrix}
+    z(D_0)&\cdots&z(D_n)\\
+    (b_{q_\rho(1)}-a_1)(D_0)&\cdots&(b_{q_\rho(1)}-a_1)(D_n)\\
+    \vdots&&\vdots\\
+    (b_{q_\rho(n)}-a_n)(D_0)&\cdots&(b_{q_\rho(n)}-a_n)(D_n)
+  \end{pmatrix}}

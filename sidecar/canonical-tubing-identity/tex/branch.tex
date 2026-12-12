@@ -1,0 +1,29 @@
+% Vertex positions in the drawing follow the path. Matrix rows follow the labels.
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),
+    site/.style={circle,draw=ink,fill=white,text=ink,inner sep=0pt,minimum size=5.6mm,font=\small\bfseries},
+    tube/.style={rounded corners=5pt,line width=0.7pt},
+    ideal/.style={text=ink,font=\small,inner sep=1.6pt},
+    eraseedge/.style={-Stealth,line width=0.5pt,draw=note,shorten >=1.5pt,shorten <=1.5pt}]
+  \draw[tube,draw=ink] (-0.82,-1.05) rectangle (5.62,1.05);
+  \node[fill=white,text=ink,inner sep=2pt] at (-0.25,1.05) {$Q$};
+  \draw[tube,draw=accent,fill=tint] (-0.53,-0.7) rectangle (2.93,0.7);
+  \node[accent,fill=tint,inner sep=1.2pt] at (-0.1,0.7) {$S$};
+  \draw[tube,draw=accent,fill=tint] (4.31,-0.7) rectangle (5.29,0.7);
+  \node[accent,fill=tint,inner sep=1.2pt] at (4.8,0.7) {$T$};
+  \draw[warm,dashed,line width=0.85pt] (1.2,0) circle[radius=0.43];
+  \node[fill=tint,text=warm,inner sep=0.6pt] at (1.2,-0.47) {$U$};
+  \draw[ink,line width=0.85pt] (0,0) -- (4.8,0);
+  \foreach \p/\v in {0/1,1.2/5,2.4/3,4.8/4}{\node[site] at (\p,0) {\v};}
+  \node[site,fill=ink,text=white] at (3.6,0) {2};
+  \node[ink] at (3.6,-0.52) {$v$};
+  \begin{scope}[shift={(9.35,0)}]
+    \node[ideal] (empty) at (0,1.4) {$\varnothing$};
+    \node[ideal] (s) at (-1.05,0.48) {$\{S\}$};
+    \node[ideal] (t) at (1.05,0.48) {$\{T\}$};
+    \node[ideal] (su) at (-1.05,-0.48) {$\{S,U\}$};
+    \node[ideal] (st) at (1.05,-0.48) {$\{S,T\}$};
+    \node[ideal] (stu) at (0,-1.4) {$\{S,T,U\}$};
+    \foreach \a/\b in {empty/s,empty/t,s/su,s/st,t/st,su/stu,st/stu}
+      {\draw[eraseedge] (\a) -- (\b);}
+  \end{scope}
+\end{tikzpicture}

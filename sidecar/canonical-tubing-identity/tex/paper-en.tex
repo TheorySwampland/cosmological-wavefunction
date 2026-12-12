@@ -1,0 +1,560 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newif\ifChinese
+\Chinesefalse
+\newcommand{\TitleText}{The canonical tubing differential identity for cosmological wavefunctions}
+\newcommand{\SubjectText}{A determinant proof for loopless multigraphs and its formalization in Lean 4}
+\newcommand{\RunningTitle}{The canonical tubing differential identity}
+\input{style}
+\input{notation}
+
+\begin{document}
+\openingtitle{The canonical tubing differential identity\\for cosmological wavefunctions}
+
+\begin{summarytext}
+Capuano, Ferro, Łukowski and Palazio proposed a formula for expressing $\DL x_v\wedge\muH_\tau$ as a sum over regions of cut tubings.
+We prove the formula for every finite connected loopless multigraph, allowing labelled parallel edges and arbitrary cuts.
+The equality holds in the full rational exterior algebra, before integration.
+Deleting a child subtracts the same one-form from every vertex row assigned to it.
+With that one-form in the first row, the two determinants agree and their signed contributions cancel.
+A second cancellation on the order ideals of the descendant tubes recovers the initial form.
+We give the correspondence with a Lean~4 proof and identify the additional analytic step required for an equation of periods.
+\end{summarytext}
+
+\section{Why keep all the differentials?}\label{sec:why}
+
+One integral representation of the wavefunction for conformally coupled scalars in power-law Friedmann--Robertson--Walker cosmologies shifts each site energy $X_i$ by an integration variable $x_i$~\cite[PDF (2.4)]{cflp}.
+The kinematic variables are the $X_i$ and the edge energies $Y_e$.
+The differential equation of an integral in these parameters can retain much less information than the logarithmic form from which it arose.
+
+A single vertex already shows the issue.
+Write $\DD$ for the differential in \emph{all} the variables.
+With $x=x_1$, $X=X_1$ and no edges, the only tubing gives $\muH=\DL((X+x)/x)$.
+Then
+\begin{equation}\label{eq:point}
+  \DL x\wedge\muH
+  =\frac{\dd x\wedge\dd X}{x(X+x)}
+  =\DL X\wedge\muH .
+\end{equation}
+Holding $X$ fixed throughout would erase both sides.
+With several sites the projection used for integration can discard nonzero coefficients even when the kinematic variables are free.
+We compute one of them in Section~\ref{sec:statement}.
+
+The question concerns an explicit formula of Capuano, Ferro, Łukowski and Palazio~\cite{cflp}, \sourcepair.
+We adopt the total-differential convention and graph class fixed in problem~100 of the Theoretical Physics Research Atlas~\cite{atlas}.
+The graph, energy assignment, logarithmic factors and proposed deletion formula come from these sources.
+Our aim is to justify the two sums for every allowed graph, including nonmaximal tubings.
+
+The difficulty is that a deletion changes both the vertex factors and the region assigned to the next step.
+We first keep the region fixed while summing over one simultaneous deletion.
+We then organize all recursively reached states by the tubes already removed.
+The cancellation over states requires a common first row.
+We therefore expand the expression with $\DL x_v$ in that row and only then use the local calculation to replace it with the logarithmic differential of the current region.
+
+This distinction is also useful for the physics.
+A differential equation for periods in a different basis can be known for arbitrary graphs while an identity between particular rational representatives still needs a proof.
+Section~\ref{sec:period} isolates the point at which integration and boundary conditions enter.
+
+\clearpage
+\section{Cut tubings and energies}\label{sec:setting}
+
+\subsection{Independent coordinates}
+
+Let $G=(V,E)$ be a finite connected undirected loopless multigraph on the ordered set $V=\{1,\ldots,n\}$, $n\geq1$.
+Each of the $m$ edges has its own label.
+Cycles and parallel edges are allowed, as is the single vertex without edges.
+Work over
+\begin{equation}\label{eq:field}
+  \KG=\CC\bigl(x_1,\ldots,x_n,X_1,\ldots,X_n,(Y_e)_{e\in E}\bigr),
+  \qquad \Omega^\bullet=\Omega^\bullet_{\KG/\CC}.
+\end{equation}
+The variables are algebraically independent.
+We impose no on-shell, momentum-conservation, positivity or projective constraint.
+For $f\in \KG^\times$, use the rational one-form $\DL f=(\DD f)/f$, with
+\begin{equation}\label{eq:total}
+  \DD=\dx+\dk
+  =\sum_{i=1}^{n}\left(\dd x_i\,\partial_{x_i}+\dd X_i\,\partial_{X_i}\right)
+      +\sum_{e\in E}\dd Y_e\,\partial_{Y_e}.
+\end{equation}
+Thus no branch of a logarithm enters the identity.
+
+\subsection{One cut, held fixed}
+
+Choose any set $r\subseteq E$ of \emph{retained} labels.
+The spanning graph $(V,r)$ includes all isolated vertices.
+A tube $T$ is a nonempty connected induced subgraph of a component of $(V,r)$.
+Write $T$ also for its vertex set.
+Its full edge data are recovered as $E_r(T)=\{e\in r:\text{both ends of }e\text{ lie in }T\}$.
+
+\begin{definition}[Cut tubing]\label{def:cut}
+A cut tubing $\tau$ is a set of such tubes containing every component as a root.
+Any two tubes are nested or disjoint.
+In the disjoint case no retained edge joins them.
+\end{definition}
+
+Write $\mathcal C_G$ for the collection of cut tubings over all cuts and $n_\tau=|\tau|$.
+The union of the root edge sets recovers $r$, so a cut has no additional multiplicity.
+All cuts and tubes in this definition agree with the loopless specialization of \cite[Section~2.2]{cflp}.
+Throughout a removal we keep $G$ and $r$ unchanged.
+The unshifted and shifted energies are
+\begin{equation}\label{eq:energy}
+  H_T=\sum_{i\in T}\left(X_i+
+    \sum_{\substack{e\in E\setminus E_r(T)\\e\text{ incident to }i}}Y_e\right),
+  \qquad h_T=\wt{T}=H_T+\sum_{i\in T}x_i .
+\end{equation}
+Incidence is measured in $G$.
+In particular a cut edge with both ends in $T$ contributes $2Y_e$.
+A retained internal edge contributes zero.
+
+\subsection{A vertex chooses a tube}
+
+In any current tubing $\sigma$, the tubes containing $i$ form a nonempty finite chain.
+Denote its least member by $q_\sigma(i)$.
+The children $\ch_\sigma(T)$ are the maximal proper tubes of $\sigma$ in $T$.
+For a distinguished vertex $v$ put
+\begin{equation}\label{eq:region}
+  Q=q_\sigma(v),\qquad \Cs=\ch_\sigma(Q),\qquad
+  \Rs=H_Q-\sum_{S\in\Cs}H_S .
+\end{equation}
+No child of $Q$ contains $v$.
+Hence $\partial_{X_v}\Rs=1$.
+Also $\partial_{X_i}h_T=1$ for $i\in T$, so all the denominators used below are nonzero in $\KG$.
+
+\clearpage
+\section{Statement and a mixed coefficient}\label{sec:statement}
+
+For a tubing $\rho$, set $a_i=\DL x_i$ and $b_T=\DL h_T$.
+The form lifted from \cite[PDF (2.27)]{cflp} is
+\begin{equation}\label{eq:mu}
+  \muH_\rho
+  =\bigwedge_{i=1}^{n}\DL\frac{h_{q_\rho(i)}}{x_i}
+  =\bigwedge_{i=1}^{n}(b_{q_\rho(i)}-a_i).
+\end{equation}
+Each factor is differentiated before forming the wedge.
+Keep the vertex order even when two vertices choose the same tube.
+
+\lead{Outer sum.}
+Start with $\tau$ itself.
+From any current $\sigma$ remove one member of $\Cs$, leaving every proper descendant in place.
+Recompute the children and repeat.
+Let $\rr$ be the set of all states reached, counting each once regardless of the number of histories.
+No root is removed.
+
+\lead{Inner sum.}
+At $\sigma$ choose $A\subseteq\Cs$ once and erase its members simultaneously.
+The outcomes form $\ttdel=\{\sigma\setminus A:A\subseteq\Cs\}$.
+Both sums include the empty operation.
+The map $A\mapsto\rho=\sigma\setminus A$ is injective, and $|A|=n_\sigma-n_\rho$.
+
+\begin{theorem}[Canonical tubing identity]\label{thm:main}
+For every $G,r,\tau$ as above and every $v\in V$, one has the following equality in $\Omega^{n+1}$.
+\begin{equation}\label{eq:main}
+  \boxed{\displaystyle\principalidentity .}
+\end{equation}
+\end{theorem}
+In each summand the region is evaluated \emph{before} the simultaneous deletion and the vertex factors \emph{after} it.
+Equivalently the identity holds on the common nonempty Zariski open set where the finitely many $x_i,h_T,\Rs$ used as denominators do not vanish.
+
+\subsection{A coefficient lost under fiber integration}
+
+\noindent\begin{minipage}[c]{0.27\linewidth}
+  \centering\input{parallel}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.70\linewidth}
+Keep edge $e$ and cut the parallel edge $f$.
+Take $Q=\{1,2\}$, $S=\{2\}$, $\tau=\{Q,S\}$, $\rho=\{Q\}$ and $v=1$.
+Write $Z=h_Q$, $W=h_S$, $R=R_{\tau,1}$.
+\end{minipage}
+\begin{equation}\label{eq:parallel}
+  H_Q=X_1+X_2+2Y_f,\quad H_S=X_2+Y_e+Y_f,\quad
+  R=X_1-Y_e+Y_f .
+\end{equation}
+There are two terms on the right of \eqref{eq:main}, namely
+$\DL R\wedge(\muH_\tau-\muH_\rho)+\DL H_Q\wedge\muH_\rho$.
+On $D=(\partial_{x_1},\partial_{X_2},\partial_{Y_f})$, the left side gives
+\begin{equation}\label{eq:mixed}
+  \frac{1}{x_1}\det\begin{pmatrix}1/Z&2/Z\\ 1/W&1/W\end{pmatrix}
+  =\mixedanswer .
+\end{equation}
+On these directions $b_Q$ is in the span of $\DL H_Q$ and $a_1$, and $a_2$ vanishes, so the last term is zero.
+Expansion along the first row in the other term gives
+\[
+ \frac{1}{R}\left[\left(\frac{1}{Z}-\frac{1}{x_1}\right)
+   \left(\frac{1}{W}-\frac{1}{Z}\right)+\frac{1}{Z^2}\right]
+   =\frac{x_1-Z+W}{R x_1 Z W}=\mixedanswer ,
+\]
+using $Z=x_1+R+W$.
+This coefficient multiplies $\dd x_1\wedge\dd X_2\wedge\dd Y_f$.
+The term has bidegree $(1,2)$ in $(x,\mathrm{kin})$ and no $\dd x_2$ factor, so projection onto $(2,1)$ discards it.
+\clearpage
+\section{One simultaneous deletion}\label{sec:local}
+
+Fix a current tubing $\sigma$ and abbreviate $\Cs$ to $C$.
+For each $T\in\sigma$ call the vertices
+\begin{equation}\label{eq:exposed}
+  \Es{T}=T\setminus\bigcup_{S\in\ch_\sigma(T)}S
+\end{equation}
+\emph{exposed at $T$}.
+The children are disjoint by nesting and maximality.
+Every $U\in\sigma$ with $U\subsetneq T$ lies in a child of $T$, by finiteness.
+Consequently $i\in\Es{T}$ exactly when $q_\sigma(i)=T$.
+In particular $v\in\Es{Q}$.
+
+\begin{lemma}[Rows affected by deletion]\label{lem:delete}
+If $A\subseteq C$, then
+\begin{equation}\label{eq:change}
+  q_{\sigma\setminus A}(i)=
+  \begin{cases}
+    Q,&q_\sigma(i)\in A,\\
+    q_\sigma(i),&q_\sigma(i)\notin A .
+  \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+A surviving least tube remains least.
+If it is erased, it was a child of $Q$.
+The chain through $i$ has no member strictly between that child and $Q$, which survives.
+A vertex in a proper descendant keeps its own least tube.
+\end{proof}
+
+\subsection{Use the first row as a variable}
+
+Fix any ordered tuple $D=(D_0,\ldots,D_n)$ of coordinate directions from \eqref{eq:total}, allowing repetitions.
+For each tubing $\rho$, define the $\KG$-linear functional $W_\rho:\Omega^1\to\KG$ by
+\begin{equation}\label{eq:det}
+  W_\rho(z)=(z\wedge\muH_\rho)(D)=\detform .
+\end{equation}
+Here $z(D_j)$ denotes the evaluation of $z$ on $D_j$.
+The determinant formula for a wedge has no factorial.
+The columns follow $D$ and the vertex rows stay in increasing label order.
+
+Form the signed sum at the fixed state $\sigma$,
+\begin{equation}\label{eq:kappa}
+  \ks=\sum_{A\subseteq C}(-1)^{|A|}\muH_{\sigma\setminus A},
+  \qquad
+  \Ls(z)=(z\wedge\ks)(D)
+  =\sum_{A\subseteq C}(-1)^{|A|}W_{\sigma\setminus A}(z).
+\end{equation}
+The central observation is that $\Ls$ cannot distinguish the leading forms $b_S$ of the children from $b_Q$, or $b_Q$ from the $a_i$ of the exposed vertices.
+
+\begin{lemma}[Equal evaluations]\label{lem:pair}
+The following equalities have independent ranges.
+\begin{equation}\label{eq:pair}
+  \Ls(b_S)=\Ls(b_Q)\quad(S\in C),\qquad
+  \Ls(b_Q)=\Ls(a_i)\quad(i\in\Es{Q}).
+\end{equation}
+The second holds even when $C=\varnothing$.
+\end{lemma}
+\begin{proof}
+For the first equality put $z=b_S-b_Q$.
+Pair $A\subseteq C\setminus\{S\}$ with $A\cup\{S\}$.
+By \eqref{eq:change} only rows with $q_\sigma(i)=S$ change.
+In those rows the change is
+\[
+  b_S-a_i\ \longmapsto\ (b_S-a_i)-(b_S-b_Q)=b_Q-a_i .
+\]
+Subtracting row zero from any number of the other rows preserves the determinant.
+The signs of the paired terms are opposite.
+Thus $\Ls(b_S-b_Q)=0$.
+For the second equality take $z=b_Q-a_i$.
+Every summand then has two equal rows, row zero and row $i$.
+\end{proof}
+
+\clearpage
+\section{The region differential}\label{sec:region}
+
+The child energies need not add to the parent energy.
+It is the \emph{shifts} in \eqref{eq:energy} that add over a partition.
+Since $Q$ is the disjoint union of $\Es{Q}$ and the vertex sets of its children,
+\begin{align}
+  \sum_{i\in Q}x_i&=\sum_{i\in\Es{Q}}x_i+
+      \sum_{S\in C}\sum_{i\in S}x_i,\notag\\
+  \Rs&=h_Q-\sum_{S\in C}h_S-\sum_{i\in\Es{Q}}x_i .
+  \label{eq:shift}
+\end{align}
+The functions on the right of \eqref{eq:shift} are precisely those whose logarithmic differentials have equal evaluations in Lemma~\ref{lem:pair}.
+
+\begin{lemma}[Local identity]\label{lem:local}
+For each state $\sigma$ and each ordered tuple $D$,
+\begin{equation}\label{eq:local}
+  \Ls(a_v)=\Ls(\DL\Rs).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $b=b_Q$ and apply the additive map $\delta_b(f)=\DD f-fb$ to \eqref{eq:shift}.
+For $f\neq0$ one has $\delta_b(f)=f(\DL f-b)$, so $\delta_b(h_Q)=0$.
+It follows that
+\begin{equation}\label{eq:delta}
+  \DD\Rs-\Rs b_Q
+  =-\sum_{S\in C} h_S(b_S-b_Q)
+   -\sum_{i\in\Es{Q}}x_i(a_i-b_Q) .
+\end{equation}
+Apply $\Ls$.
+Both sums vanish by \eqref{eq:pair} and linearity, leaving
+\[
+  \Rs\bigl(\Ls(\DL\Rs)-\Ls(b_Q)\bigr)=0 .
+\]
+We may cancel $\Rs$ by $\partial_{X_v}\Rs=1$.
+Finally use the second equality of \eqref{eq:pair} at $i=v$.
+This proof covers $C=\varnothing$ and never divides by a determinant.
+\end{proof}
+
+\subsection{The block argument in exterior algebra}
+
+There is a useful exterior-algebra reading of the pairing.
+The earlier mathematical argument~\cite{draft} groups the vertices exposed at each tube into a block.
+For an ordered set $B$ of vertices put $F_B(z)=\bigwedge_{i\in B}(z-a_i)$, with empty product one.
+Choose any order of the tubes and the increasing order within each block.
+For all $A\subseteq C$ use these same original blocks.
+The sign $\varepsilon$ of the resulting vertex permutation is then common to every summand.
+Multilinearity and \eqref{eq:change} give
+\begin{equation}\label{eq:block}
+  \ks=\varepsilon\bigwedge_{T\in\sigma}
+  \begin{cases}
+     F_{\Es{T}}(b_T)-F_{\Es{T}}(b_Q), &T\in C,\\
+     F_{\Es{T}}(b_T),&T\notin C .
+  \end{cases}
+\end{equation}
+Terms containing $z$ twice vanish.
+For $B=\{i_1<\cdots<i_k\}$, $k>0$, moving the one surviving copy of $z$ to the front gives
+\[
+ F_B(z)=F_B(0)+z\wedge\sum_{j=1}^{k}(-1)^{j-1}
+     \bigwedge_{\substack{1\leq \ell\leq k\\ \ell\ne j}}(-a_{i_\ell}).
+\]
+Thus $(z-w)\wedge(F_B(z)-F_B(w))=0$, also for $B=\varnothing$.
+Each child difference in \eqref{eq:block} is killed by $b_S-b_Q$ for that child $S$.
+The parent block already contains $b_Q-a_i$ for every exposed $i$.
+This recovers \eqref{eq:pair} directly.
+The determinant proof avoids choosing any block order.
+
+\clearpage
+\section{Cancellation over reachable states}\label{sec:global}
+
+Return to the initial tubing $\tau$.
+No strict descendant of $Q=q_\tau(v)$ contains $v$, so no removal changes $Q$.
+Let $\mathcal P$ be the set of strict descendants of $Q$ in $\tau$, with ancestors first,
+\[
+  S\preceq T\quad\Longleftrightarrow\quad S\supseteq T .
+\]
+An order ideal $I\subseteq\mathcal P$ contains every predecessor of each of its members.
+The strict predecessors of $S$ are the tubes $T\in\tau$ with $S\subsetneq T\subsetneq Q$.
+
+\begin{lemma}[Reachability]\label{lem:ideal}
+The reachable states are precisely $\sigma_I=\tau\setminus I$ for order ideals $I$ of $\mathcal P$.
+At $\sigma_I$ the current children of $Q$ are $\min(\mathcal P\setminus I)$.
+\end{lemma}
+\begin{proof}
+A tube $S\in\mathcal P\setminus I$ is a child of $Q$ exactly when no remaining tube lies strictly between $S$ and $Q$.
+This is minimality in the remaining order.
+Starting with the empty ideal, removing such a tube enlarges the ideal by one element.
+Conversely, for a nonempty ideal $I$ choose a maximal element $S$ of $I$.
+The smaller ideal $I\setminus\{S\}$ is reachable by induction.
+All strict predecessors of $S$ have then been removed, so $S$ is a current child and can be erased.
+The case $I=\varnothing$ is the initial state.
+\end{proof}
+
+\begin{lemma}[Cancellation for arbitrary weights]\label{lem:cancel}
+For a function $F$ on tubings with values in a commutative ring,
+\begin{equation}\label{eq:cancel}
+  \sum_{\sigma\in\rr}\ \sum_{A\subseteq\Cs}
+     (-1)^{|A|}F(\sigma\setminus A)=F(\tau).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Group the pairs $(I,A)$ by the final deleted set $J=I\cup A$.
+Since $A\subseteq\min(\mathcal P\setminus I)$, $J$ is an ideal.
+For a fixed $J$ the possible last steps are exactly
+\begin{equation}\label{eq:last}
+  A\subseteq\max J,\qquad I=J\setminus A .
+\end{equation}
+Indeed no member of $A$ can have a strict successor in $I$, by the ideal property, or in $A$, by minimality outside $I$.
+Conversely, removing any subset of the maximal elements of $J$ leaves an ideal.
+Every strict predecessor of a restored tube belongs to $J\setminus A$, so the restored tubes are current children.
+Thus $(\sigma,A)\mapsto(\sigma\setminus A,A)$ has inverse $(\rho,A)\mapsto(\rho\cup A,A)$.
+
+The coefficient of $F(\tau\setminus J)$ is therefore $\sum_{A\subseteq\max J}(-1)^{|A|}$.
+For $J=\varnothing$ it is one.
+Otherwise $\max J$ is nonempty and toggling any one maximal element cancels the sum.
+This groups indices even if different indices give equal weights.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $D$.
+Take $F(\rho)=W_\rho(a_v)$ in \eqref{eq:cancel}.
+Use the local identity only after expanding with this common first row.
+Then
+\begin{equation}\label{eq:finish}
+  W_\tau(a_v)=\sum_{\sigma\in\rr}\Ls(a_v)
+            =\sum_{\sigma\in\rr}\Ls(\DL\Rs).
+\end{equation}
+Expanding \eqref{eq:kappa} gives the desired right side evaluated on $D$.
+Increasing tuples of distinct coordinate directions recover all exterior coefficients.
+Repeated directions give repeated columns.
+Thus \eqref{eq:main} holds in the full exterior algebra.
+\end{proof}
+\clearpage
+\section{A branch and its last deletions}\label{sec:branch}
+
+Consider the uncut path $1-5-3-2-4$, with $v=2$ and
+\[
+ Q=\{1,2,3,4,5\},\qquad S=\{1,3,5\},\qquad T=\{4\},\qquad U=\{5\}.
+\]
+Take $\tau=\{Q,S,T,U\}$.
+The children of $Q$ are $S,T$.
+The tube $U$ lies in $S$ and cannot be removed until $S$ has been removed.
+Figure~\ref{fig:branch} shows the graph and all six possible deleted sets.
+
+\begin{figure}[ht]
+  \centering
+  \input{branch}
+  \caption{The drawing follows the path, while the wedge follows the labels $1,2,3,4,5$. Each arrow on the right erases one currently available tube. Three paths reach the bottom state, which is counted once.}
+  \label{fig:branch}
+\end{figure}
+
+In vertex order the least containing tubes change as follows.
+\[
+ (S,Q,S,T,U)\ \xrightarrow{\ \text{erase }S\ }\ (Q,Q,Q,T,U).
+\]
+Only rows $1$ and $3$ change.
+Row $5$ keeps $U$, which becomes an immediate child of $Q$.
+With $b_S-b_Q$ in row zero, subtracting it in rows $1$ and $3$ makes the determinants equal.
+The inner sum at $\tau$ has the four choices $\varnothing,\{S\},\{T\},\{S,T\}$.
+The choice $\{S,U\}$ occurs as a cumulative deletion only.
+
+\subsection{Collecting the coefficient of a final state}
+
+Here a final state $\rho$ means the result of the inner deletion, even if other deletions remain possible.
+Put $M_\rho=\max(\tau\setminus\rho)$ in the ancestor-first order.
+These are the inclusion-minimal deleted tubes.
+The same bijection \eqref{eq:last} gives a useful way to read the coefficients of \eqref{eq:main}.
+Grouping the right side of \eqref{eq:main} by the final tubing gives $\sum_{\rho\in\rr}\lambda_{\rho,v}\wedge\muH_\rho$, where
+\begin{equation}\label{eq:collect}
+  \lambda_{\rho,v}
+   =\sum_{A\subseteq M_\rho}(-1)^{|A|}\DL R_{\rho\cup A,v}
+   =\DL\left(\prod_{A\subseteq M_\rho}
+      R_{\rho\cup A,v}^{\,(-1)^{|A|}}\right).
+\end{equation}
+The second equality uses the logarithmic product rule in $\KG$.
+This is a regrouping of the given expression, independent of any choice of a basis of forms.
+
+In the example take $\rho=\{Q\}$.
+Now $M_\rho=\{T,U\}$, since $S$ has a deleted descendant.
+Restoring $\varnothing,\{T\},\{U\},\{T,U\}$ gives weights $+1,-1,-1,+1$.
+Their sum is zero for a common first row, as in Lemma~\ref{lem:cancel}.
+With the four different regions, the result is instead
+\[
+  \lambda_{\{Q\},2}=\DL
+   \frac{H_Q(H_Q-H_T-H_U)}{(H_Q-H_T)(H_Q-H_U)} .
+\]
+Thus Lemma~\ref{lem:cancel} cannot be applied directly with a first row that varies with $\sigma$.
+
+\clearpage
+\section{From a form to a period}\label{sec:period}
+
+Theorem~\ref{thm:main} concerns rational representatives.
+Here we spell out the additional step in the integral argument of \cite[Sections~3.2 and~3.4]{cflp}.
+Write $[\eta]_{p,q}$ for the part with $p$ integration and $q$ kinematic differentials, placing kinematic differentials on the left.
+Take the fiber orientation $\dd x_1\wedge\cdots\wedge\dd x_n$.
+For fixed exponents $\alpha_i$, set
+\[
+  u=\prod_{i=1}^{n}x_i^{\alpha_i},\qquad
+  F_\rho=\int_\Gamma u[\muH_\rho]_{n,0}.
+\]
+
+\begin{statement}[Conditional period equation]\label{st:period}
+Work locally where all the relevant regions are nonzero.
+For all $F_\rho$ use the same fixed integration chain and branch of $u$, or the same twisted cycle with its local coefficients.
+Assume differentiation commutes with integration, with no contribution from motion of the chain, and $\int_\Gamma \dx([u\muH_\tau]_{n-1,1})=0$.
+Assume convergence throughout or a regularization that preserves these identities and is linear over functions of the kinematic parameters.
+Then
+\begin{equation}\label{eq:period}
+  \dk F_\tau=\sum_{v\in V}\alpha_v
+    \sum_{\sigma\in\rr}\dk\log\Rs
+      \sum_{A\subseteq\Cs}(-1)^{|A|} F_{\sigma\setminus A}.
+\end{equation}
+\end{statement}
+\begin{derivation}
+Each factor of \eqref{eq:mu} is closed.
+Thus $\DD(u\muH_\tau)=u\sum_v\alpha_v a_v\wedge\muH_\tau$.
+On the other hand
+\[
+  [\DD(u\muH_\tau)]_{n,1}
+   =\dk[u\muH_\tau]_{n,0}+\dx[u\muH_\tau]_{n-1,1}.
+\]
+After integration the second term vanishes by hypothesis.
+Now take the $(n,1)$ component of $u\sum_v\alpha_v a_v\wedge\muH_\tau$ and apply \eqref{eq:main} for each $v$.
+Since $\Rs$ is independent of $x$, only $[\muH_{\sigma\setminus A}]_{n,0}$ contributes beside $\DL\Rs$.
+This kinematic one-form is already on the left, so fiber integration gives \eqref{eq:period} without an extra sign.
+\end{derivation}
+
+The chain, the treatment of endpoints and analytic continuation in the twists require separate justification.
+In particular, dropping a boundary term and then setting all $\alpha_i=0$ need not recover the de Sitter endpoint.
+The $u$-tubing equations in \cite[Section~3]{cluster} retain lower-dimensional integrals at $x_i=0$.
+
+\subsection{What other constructions determine}
+
+Time-ordered and marked graph bases already give kinematic flow for trees and loop integrands~\cite{geometry,loop}.
+Glew and Pokraka~\cite{cuts} construct logarithmic representatives for cuts and derive a connection using relative twisted cohomology and intersection theory.
+Glew and Vazão~\cite[Section~IV]{dual} label faces by acyclic partitions of an augmented graph.
+Their (28) assigns letters to mergers and deletions of blocks that are sinks in the directed graph of the partition.
+Their (31) integrates over a dual normal cone, and (33) follows by integration by parts.
+Merger boundaries contribute while deletion boundaries vanish in their convergence region.
+In Lemma~\ref{lem:pair} the two deletion choices contribute directly to a determinant sum before integration.
+Identifying resulting periods would still leave the equality of the specified representatives to prove.
+
+\clearpage
+\section{The formal theorem and its scope}\label{sec:formal}
+
+\subsection{What the kernel checks}
+
+The supplied Atlas statement~\cite{atlas} encodes a form by its values on ordered coordinate tuples.
+The Lean declaration is \code{canonical_tubing_identity}.
+Vertices and edges are indexed by \code{Fin n} and \code{Fin m}.
+The vertex with paper label $i$ has Lean index $i-1$ and occupies row $i$.
+The disjoint sum \code{Fin n} $\oplus$ (\code{Fin n} $\oplus$ \code{Fin m}) distinguishes $x,X,Y$.
+For every tuple of length $n+1$, \code{wedgeCoefficient} takes the determinant in \eqref{eq:det} with first row the partial logarithmic derivatives of the chosen polynomial, embedded in the fraction field.
+The two sides agree on each such tuple, exactly the criterion used at the end of \eqref{eq:finish}.
+
+\begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\linewidth}{@{}l L L@{}}
+    \toprule
+    \textbf{Module}&\textbf{Declaration}&\textbf{Mathematical role}\\
+    \midrule
+    \code{Definition}&\code{IsCutTubing}, \code{energy}, \code{wedgeCoefficient}&Given data, \eqref{eq:energy}, \eqref{eq:det}\\
+    \code{Family}&\code{Cover.smallest_delete}&Change of vertex rows, \eqref{eq:change}\\
+    \code{Wedge}&\code{Cover.pair}, \code{Cover.kappa_vertex}&Child pair and repeated row, \eqref{eq:pair}\\
+    \code{Energy}&\code{pderiv_region}, \code{Cover.region_eq_dressed}&Nonzero region and \eqref{eq:shift}\\
+    \code{Differential}&\code{Cover.local_identity}&Apply $\delta_b$ and cancel $\Rs$, \eqref{eq:local}\\
+    \code{Removal}&\code{in_removal}, \code{lastLayer}&Ideals and their maxima, \eqref{eq:last}\\
+    \code{Cancellation}&\code{regroup}, \code{cancel_removal}&Pair bijection and \eqref{eq:cancel}\\
+    \code{Solution}&\code{sum_kappa}, \code{canonical_tubing_identity}&Expansion and substitution, \eqref{eq:finish}\\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+In \eqref{eq:kappa}, the Lean object \code{kappa} is the functional $\Ls$ obtained after wedging with $\ks$ and evaluating on $D$.
+The proof uses Mathlib's determinant row operations, finite sums, polynomial partial derivatives and fraction fields~\cite{mathlib}.
+The graph connectivity hypothesis remains in the type.
+The argument needs only the covering and nesting extracted from \code{IsCutTubing}.
+The rational proof extends to finite laminar covers by nonempty sets with arbitrary $H_T\in\KG$ and the shift in \eqref{eq:energy}, provided all required $h_T$ and $\Rs$ are nonzero.
+This assumption replaces the derivative test.
+The period argument additionally uses $x$-independence of the regions.
+This observation and \eqref{eq:block}, \eqref{eq:collect}, \eqref{eq:period} are outside the formal declaration.
+
+\subsection{Verification and limits}
+
+Lean~4.37.0-rc1 with Mathlib revision \code{31ce06ea} reports exactly \code{propext}, \code{Classical.choice} and \code{Quot.sound} for the theorem.
+Comparator accepted the statement comparison, axiom check and six kernel checks in a recorded unsandboxed replay using cached dependencies.
+A separate project build omitted the challenge file.
+Independent Lean checks cover the edge coefficient, nonzero denominators and the nonzero mixed minor in \eqref{eq:point}.
+The parallel-edge and branching examples are calculations in this article.
+The kernel checks the formal statement, whose interpretation uses the coordinate argument above.
+
+The wavefunction expansion and eigensystem of \cite[PDF (2.26), (3.27)--(3.28)]{cflp} are separate claims beyond the scope of this proof.
+We do not integrate spatial loop momenta, determine integration constants or assert convergence of the periods.
+
+\clearpage
+\input{reference}
+\end{document}
