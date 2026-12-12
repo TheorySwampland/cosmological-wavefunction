@@ -1,0 +1,5 @@
+# The manifest covers bytes, including the original line endings of all notices.
+lean/input/** -text
+lean/output/** -text
+lean/input/license/** linguist-vendored
+output/pdf/*.pdf binary
