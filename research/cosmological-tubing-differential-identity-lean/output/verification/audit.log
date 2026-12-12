@@ -1,0 +1,124 @@
+@canonical_tubing_identity : ∀ {n m : ℕ} (G : Graph n m),
+  (adjacency G Finset.univ).Connected →
+    ∀ (retained : Finset (Fin m)) (τ : Tubing n),
+      IsCutTubing G retained τ →
+        ∀ (v : Fin n) (directions : Fin (n + 1) → Coordinate n m),
+          wedgeCoefficient G retained τ (x v) directions =
+            ∑ σ ∈ removalSet τ v,
+              ∑ deleted ∈ Finset.powerset (children σ (smallestTube σ v)),
+                (-1) ^ deleted.card * wedgeCoefficient G retained (σ \ deleted) (region G retained σ v) directions
+theorem ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.canonical_tubing_identity : ∀ {n m : ℕ}
+  (G : Graph n m),
+  (adjacency G Finset.univ).Connected →
+    ∀ (retained : Finset (Fin m)) (τ : Tubing n),
+      IsCutTubing G retained τ →
+        ∀ (v : Fin n) (directions : Fin (n + 1) → Coordinate n m),
+          wedgeCoefficient G retained τ (x v) directions =
+            ∑ σ ∈ removalSet τ v,
+              ∑ deleted ∈ Finset.powerset (children σ (smallestTube σ v)),
+                (-1) ^ deleted.card * wedgeCoefficient G retained (σ \ deleted) (region G retained σ v) directions :=
+fun {n m} G hG retained τ hτ v directions =>
+  Eq.mpr
+    (id
+      (congrArg
+        (fun _a =>
+          _a =
+            ∑ σ ∈ removalSet τ v,
+              ∑ deleted ∈ Finset.powerset (children σ (smallestTube σ v)),
+                (-1) ^ deleted.card * wedgeCoefficient G retained (σ \ deleted) (region G retained σ v) directions)
+        (Eq.symm (wedgeMap_dlog G retained τ directions (x v)))))
+    (Eq.mpr
+      (id
+        (congrArg
+          (fun _a =>
+            _a =
+              ∑ σ ∈ removalSet τ v,
+                ∑ deleted ∈ Finset.powerset (children σ (smallestTube σ v)),
+                  (-1) ^ deleted.card * wedgeCoefficient G retained (σ \ deleted) (region G retained σ v) directions)
+          (Eq.symm (sum_kappa G retained τ v directions (dlog (x v))))))
+      (Finset.sum_congr rfl fun σ hσ =>
+        have h := IdealState.cover (in_removal.mp hσ) (IsCutTubing.cover hτ);
+        Eq.mpr
+          (id
+            (congrArg
+              (fun _a =>
+                _a =
+                  ∑ deleted ∈ Finset.powerset (children σ (smallestTube σ v)),
+                    (-1) ^ deleted.card * wedgeCoefficient G retained (σ \ deleted) (region G retained σ v) directions)
+              (Cover.local_identity G retained v directions h)))
+          (Eq.mpr
+            (id
+              (congrArg
+                (fun _a =>
+                  _a =
+                    ∑ deleted ∈ Finset.powerset (children σ (smallestTube σ v)),
+                      (-1) ^ deleted.card *
+                        wedgeCoefficient G retained (σ \ deleted) (region G retained σ v) directions)
+                (kappa_dlog G retained σ directions v (region G retained σ v))))
+            (Eq.refl
+              (∑ A ∈ Finset.powerset (children σ (smallestTube σ v)),
+                (-1) ^ A.card * wedgeCoefficient G retained (σ \ A) (region G retained σ v) directions)))))
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.canonical_tubing_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Cover.smallest_delete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Cover.sum_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.in_removal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.regroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.cancel_removal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Cover.pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Cover.kappa_child' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Cover.kappa_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.pderiv_region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.region_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.dressedEnergy_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.x_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Cover.region_eq_dressed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Cover.region_differential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Cover.kappa_region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Cover.local_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.sum_kappa' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Matrix.det_eq_of_forall_row_eq_smul_add_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matrix.det_zero_of_row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matrix.det_updateRow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matrix.det_updateRow_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finset.sum_powerset_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finset.sum_powerset_neg_one_pow_card_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MvPolynomial.pderiv_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MvPolynomial.X_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsFractionRing.to_map_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'mul_div_cancel₀' depends on axioms: [propext, Classical.choice, Quot.sound]
