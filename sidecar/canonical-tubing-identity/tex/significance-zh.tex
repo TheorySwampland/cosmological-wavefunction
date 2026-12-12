@@ -1,0 +1,119 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newif\ifChinese
+\Chinesetrue
+\newcommand{\TitleText}{典范管族恒等式在积分前确定了什么}
+\newcommand{\SubjectText}{宇宙学波函数中有理形式恒等式的意义}
+\newcommand{\RunningTitle}{宇宙学波函数}
+\input{style}
+\input{notation}
+\begin{document}
+\openingtitle{典范管族恒等式在积分前确定了什么}
+\marktopic{成果的意义}
+
+在宇宙学波函数的一种积分表示中，沿 $x_1,x_2$ 积分只会保留同时含 $\dd x_1$ 和 $\dd x_2$ 的项。
+典范管族公式还预言了 $\dd x_1\wedge\dd X_2\wedge\dd Y_f$ 的系数，而这个系数可以不为零。
+《理论物理研究图谱》第 100 题的证明表明，即使对积分会舍去的项，公式两边的系数也逐一相等。
+仅凭积分后的微分方程，无法确定这些系数。
+
+\section*{所证的命题}
+
+在幂律 Friedmann--Robertson--Walker 宇宙中，共形耦合标量场的波函数有一种表示，把顶点能量 $X_i$ 按积分变量 $x_i$ 平移。
+每条边 $e$ 另有自己的能量 $Y_e$。
+定理把这些变量视为独立坐标，用 $\DD$ 表示对 $x,X,Y$ 的全微分，写作 $\DL f=(\DD f)/f$。
+
+取任一有限连通无向多重图，允许平行边和圈，排除自环。
+将 $n\geq1$ 个顶点依次编号，任取一个顶点 $v$。
+任意切去若干条边，保留所有顶点。
+在每个连通分量中选取一族非空连通诱导子图，称为管，其中须包括分量本身。
+任意两管要么一管包含另一管，要么不交且没有保留的边连接二者。
+各分量所选的管合起来就是切管族 $\tau$。
+
+对管 $T$，先把其中的 $X_i$ 相加。
+对原图中不属于该管的每条边，按落在管内的端点数加上相应份数的 $Y_e$，所得即 $H_T$。
+令 $h_T=H_T+\sum_{i\in T}x_i$。
+每个顶点 $i$ 选取包含它的最小管 $q_\tau(i)$。
+按顶点次序将 $\DL(h_{q_\tau(i)}/x_i)$ 作外积，得到 $\muH_\tau$。
+Capuano、Ferro、Łukowski 和 Palazio 提出的公式（\arxiv{2505.14609v2}，\sourcepair）为
+\[
+  \principalidentity .
+\]
+外层对从 $\tau$ 可达的每个管族只求和一次，包括 $\tau$ 自身。
+在状态 $\sigma$ 处令 $Q=q_\sigma(v)$。
+直接子管集 $\Cs$ 由 $\sigma$ 中严格包含在 $Q$ 内的极大管组成。
+递归时每步删掉一个直接子管，保留它的全部后代。
+内层遍历\emph{当前}直接子管集的所有子集（含空集），每次同时删去所选子集中的管。
+区域变量 $\Rs=H_Q-\sum_{S\in\Cs}H_S$ 在这一步之前计算。
+
+\section*{用积分舍去的项检验能量约定}
+
+\noindent\begin{minipage}[c]{0.26\linewidth}
+  \centering\input{parallel}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.71\linewidth}
+保留边 $e$，切去 $f$，取 $v=1$，$Q=\{1,2\}$，$S=\{2\}$，$\tau=\{Q,S\}$。
+于是 $H_Q=X_1+X_2+2Y_f$，$H_S=X_2+Y_e+Y_f$。
+$Q$ 中要计入 $f$ 的两个端点。
+\end{minipage}
+
+令 $Z=h_Q$，$W=h_S$，开头提到的系数就是
+\[
+ \frac{1}{x_1}\det\begin{pmatrix}1/Z&2/Z\\1/W&1/W\end{pmatrix}=\mixedanswer .
+\]
+若在 $H_Q$ 中只计一次 $f$，行列式的两列就会相等，误得零。
+因此，这个系数可以直接检验符号计算程序是否用对了能量约定。
+
+\clearpage
+\marktopic{应用与边界}
+\section*{为什么同一个公式可以适用于任意图}
+
+固定任一有序的 $n+1$ 个坐标方向。
+每一项都可以写成行列式，第零行放首个一形式，其余 $n$ 行依次放各顶点的因子。
+证明把两种容易混淆的消去分开处理。
+
+\lead{同一状态内}
+一个子管 $S$ 中可以有许多顶点。
+删去 $S$ 后，只有原来以 $S$ 为最小管的顶点行会改变，每行都减去同一个差 $\DL h_S-\DL h_Q$。
+把这个差放在第零行，变化就成为初等行变换。
+所以删与不删的两项行列式相等，符号相反。
+对于 $Q$ 中不在任何子管内的顶点，重复行给出相应的等式。
+再对 $H_Q-\sum_S H_S$ 微分，就能在交替和中把首行 $\DL x_v$ 换成 $\DL\Rs$。
+
+\lead{不同状态间}
+只有先删掉一个管在 $Q$ 以下的全部祖先，才能删掉它。
+固定共同首行和删除后得到的管族。
+把已删管中按包含关系极小的那些管组成的集合记为 $M$。
+最后一步可以删去的集合恰为 $M$ 的所有子集。
+当 $M\neq\varnothing$ 时，符号之和为 $(1-1)^{|M|}=0$，所以只留下初始管族。
+这一论证同时解释了符号和路径去重，无须假设形式线性无关。
+
+数学上的收获是，证明只依赖层状覆盖、顶点平移和分母非零，无须按圈数归纳。
+对物理应用，这解释了为什么对指定的这族代表元，原公式列出的区域变量就足以给出所需的运动学对数微分。
+这项结果没有证明基底最小性，也没有估计求和的计算成本。
+
+\section*{已知结果与仍需补足的分析}
+
+基于时间排序的图基底已有运动学流方程（\arxiv{2504.14890v2}）。
+Glew 和 Pokraka 由切割几何和相对扭曲上同调导出联络（\arxiv{2508.11568v1}）。
+
+Glew 和 Vazão（\arxiv{2612.00132v1}，\paperlink{pdf/2612.00132v1\#page=5}{第 IV 节}）使用增广图的无环分划。
+他们的式 (31) 是对偶法锥上的扭曲 Laplace 积分。
+式 (33) 由分部积分得到，在收敛域内，合并的边界有贡献，删除的边界贡献为零。
+本题的公式则在这些操作之前就确定了指定有理形式的每个系数。
+
+对扭曲因子 $u=\prod_i x_i^{\alpha_i}$，把恒等式乘以 $\alpha_v$ 并对 $v$ 求和，就得到左乘 $\DL u$ 的外积公式。
+要导出 Capuano 等人 PDF 式 (3.25) 的周期方程，还须选出含 $n$ 个积分微分和一个运动学微分的分量。
+需要固定共同的积分链，保证收敛或采用相容的正则化，并论证微分与积分可交换、边界项可消去。
+de Sitter 端点可能保留低维积分（\arxiv{2512.14859v2}，第 3 节）。
+波函数展开、特征系统、积分常数和空间圈动量积分均在本定理范围之外。
+
+\section*{核验到了哪一步}
+
+早期数学手稿 \emph{Proof of the canonical tubing differential identity} 给出了分块论证和序理想消去。
+Lean~4 证明沿用题面，借助 Mathlib 直接作行变换。
+Comparator 在未启用沙箱的重放中通过了陈述比对、公理检查和六个检查器的核验。
+所证定理只用三条标准公理，断言对每组有序坐标方向，等式两边的取值相同。
+
+{\small\lead{检索范围}截至 2026 年 12 月 12 日，核对的 \href{https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68}{OpenAI}、\href{https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819}{Google DeepMind} 和 \href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b}{Anthropic} 公开目录中未见覆盖同一命题的证明。
+这项检索不足以判定优先权。}
+\end{document}

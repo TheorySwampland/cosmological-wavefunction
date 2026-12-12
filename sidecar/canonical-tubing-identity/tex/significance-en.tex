@@ -1,0 +1,116 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newif\ifChinese
+\Chinesefalse
+\newcommand{\TitleText}{What the canonical tubing identity tells us before integration}
+\newcommand{\SubjectText}{Significance of the rational form identity for cosmological wavefunctions}
+\newcommand{\RunningTitle}{Cosmological wavefunctions}
+\input{style}
+\input{notation}
+\linespread{1.035}
+\begin{document}
+\openingtitle{What the canonical tubing identity\\tells us before integration}
+\marktopic{Significance of the result}
+
+Integrating a wavefunction form over $x_1,x_2$ keeps only terms with both $\dd x_1$ and $\dd x_2$.
+The canonical tubing formula also predicts the coefficient of $\dd x_1\wedge\dd X_2\wedge\dd Y_f$, which can be nonzero.
+The proof of the identity in Theoretical Physics Research Atlas problem~100 covers these terms too.
+An equation for the integral alone cannot determine them.
+
+\section*{What is being proved}
+
+For conformally coupled scalars in power-law Friedmann--Robertson--Walker cosmologies, one representation shifts site energies $X_i$ by integration variables $x_i$.
+Each edge $e$ has its own energy $Y_e$.
+All coordinates $x,X,Y$ are independent, $\DD$ differentiates in all of them and $\DL f=(\DD f)/f$.
+
+Take any finite connected undirected loopless multigraph on ordered vertices $1,\ldots,n$, $n\geq1$, and any vertex $v$.
+Cut any edges, keeping all vertices.
+In each component choose nonempty connected induced subgraphs, called tubes, including the whole component.
+Two tubes must be nested or disjoint, with no surviving edge between disjoint tubes.
+Together these families form a cut tubing $\tau$.
+
+To obtain $H_T$, sum the $X_i$ in $T$.
+For each original edge absent from the tube add $Y_e$ once per endpoint in $T$.
+Put $h_T=H_T+\sum_{i\in T}x_i$.
+Each vertex $i$ selects its smallest tube $q_\tau(i)$.
+The form $\muH_\tau$ is the wedge of $\DL(h_{q_\tau(i)}/x_i)$ in vertex order.
+The rule of Capuano, Ferro, Łukowski and Palazio (\arxiv{2505.14609v2}, \sourcepair) is
+\[
+  \principalidentity .
+\]
+At state $\sigma$, let $Q=q_\sigma(v)$ and $\Cs$ be the maximal tubes of $\sigma$ strictly inside $Q$.
+One move removes one such child, keeping its descendants.
+The outer sum counts each reachable state once, including $\tau$.
+The inner sum runs over all subsets of the \emph{current} children, including the empty set.
+It deletes each subset in one step, using $\Rs=H_Q-\sum_{S\in\Cs}H_S$ from before that step.
+
+\section*{A test that the integral misses}
+
+\noindent\begin{minipage}[c]{0.26\linewidth}
+  \centering\input{parallel}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.71\linewidth}
+Keep edge $e$, cut $f$, and take $v=1$, $Q=\{1,2\}$, $S=\{2\}$, $\tau=\{Q,S\}$.
+Then $H_Q=X_1+X_2+2Y_f$ and $H_S=X_2+Y_e+Y_f$.
+The two endpoints of $f$ in $Q$ both count.
+\end{minipage}
+
+With $Z=h_Q$, $W=h_S$, the coefficient in the opening paragraph is
+\[
+ \frac{1}{x_1}\det\begin{pmatrix}1/Z&2/Z\\1/W&1/W\end{pmatrix}=\mixedanswer .
+\]
+Counting $f$ once in $H_Q$ would give equal columns and a spurious zero.
+This minor tests the energy convention directly in a symbolic calculation.
+
+\clearpage
+\marktopic{Implication and limit}
+\section*{Why the same rule works for every graph}
+
+On any ordered $n+1$ coordinate directions, each term is a determinant with the leading one-form in row zero and the $n$ vertex factors below it.
+Two cancellations explain the formula.
+
+\lead{At one state.}
+Deleting $S$ subtracts $\DL h_S-\DL h_Q$ from precisely the rows whose smallest tube was $S$.
+With that difference in row zero, the change is an elementary row operation, so the two choices have equal determinants and opposite signs.
+A repeated row gives the parallel equality for vertices in $Q$ outside the children.
+Differentiating $H_Q-\sum_S H_S$ then allows the leading $\DL x_v$ to be replaced by $\DL\Rs$ in the signed sum.
+
+\lead{Across states.}
+A tube can disappear only after its ancestors below $Q$ disappear.
+Fix a common first row and a resulting state.
+Let $M$ be the inclusion-minimal deleted tubes.
+The possible last simultaneous deletions are precisely the subsets of $M$.
+Their signs sum to $(1-1)^{|M|}=0$ for $M\neq\varnothing$, so only the original state survives.
+This explains both the signs and the absence of path multiplicities, without assuming the forms are independent.
+
+The mathematical gain is a proof using only a nested cover, vertex shifts and nonzero denominators.
+It works uniformly without induction on loop order.
+For physics, this establishes why the logarithms of the proposed regions suffice for this particular family.
+It neither proves minimality of the family nor bounds the cost of computing the sum.
+
+\section*{What was known and what still needs analysis}
+
+Baumann et al.\ obtain kinematic flow in a time-ordered basis (\arxiv{2504.14890v2}).
+Glew and Pokraka use cut geometry and relative twisted cohomology to compute the connection (\arxiv{2508.11568v1}).
+
+Glew and Vazão (\arxiv{2612.00132v1}, \paperlink{pdf/2612.00132v1\#page=5}{§IV}) index twisted Laplace integrals on dual normal cones by acyclic partitions of an augmented graph.
+Their (33) follows from (31) by integration by parts.
+Merger boundaries contribute and deletion boundaries vanish in a convergence region.
+Here the equality holds before these operations.
+
+For a twist $u=\prod_i x_i^{\alpha_i}$, weighting the identity by $\alpha_v$ and summing over $v$ gives the action of $\DL u$.
+The period equation of Capuano et al., PDF (3.25), selects the component with $n$ integration differentials and one kinematic differential.
+It needs a common integration chain, convergence or a compatible regularization, and justification of differentiation and boundary terms.
+The de Sitter endpoint can retain lower-dimensional integrals (\arxiv{2512.14859v2}, §3).
+The separate wavefunction expansion, eigensystem, integration constants and spatial loop integrations are outside the theorem.
+
+\section*{What has been checked}
+
+The earlier manuscript \emph{Proof of the canonical tubing differential identity} gives a block argument and cancellation by order ideals.
+The Lean~4 proof uses row operations and Mathlib on the supplied statement.
+Comparator accepted the ordered-minor theorem with the three standard axioms in a six-checker replay without sandboxing.
+This verifies the equality on every ordered coordinate tuple.
+
+{\small\lead{Scope of the search.}The survey of \href{https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68}{OpenAI}, \href{https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819}{Google DeepMind} and \href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b}{Anthropic} public catalogues on 12 December 2026 found no matching proof in those sources.
+This limited search does not establish priority.}
+\end{document}
