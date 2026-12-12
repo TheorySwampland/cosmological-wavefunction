@@ -1,4 +1,8 @@
-# Lean 形式化
+# Atlas 100 · Lean 形式化
+
+**已完成并核验。** [主定理](output/ResearchAtlas/Atlas0100CosmologicalTubingDifferentialIdentity/Solution.lean#L32) 证明积分前全部 $(x,X,Y)$ 楔积系数的恒等式。锁定版 Comparator 的[六检查器报告](output/verification/paranoid.json) 为 `accepted`。解答也在没有题面文件的目录中[独立构建通过](output/verification/independent.log)。
+
+[项目与复现](output/README.md) · [双语引理对照](output/PROOF.md) · [来源与许可](input/README.md) · [上游复查](work/UPSTREAM.md) · [阶段记录](work/STATE.md)
 
 ## 任务
 
@@ -16,10 +20,10 @@
 * 允许在本单元内编辑、验证并分批提交。保留其他工作，勿推送或变更远端。
 * 使用 elan 与 Lake，设置 `LEAN_NUM_THREADS=1`。通过 `output/.lake/package-overrides.json` 复用同版本 mathlib 及其依赖，以增量方式构建。
 
-## 证明推进
+## 证明
 
-先核对已存在的形式化成果及适用的库声明，再分离管族的有限组合结构、行列式交错性及能量微分。全程使用 Lean 核验，不加入计算公理。把未完成证明和有用的辅助材料保存在 `draft/`。在 [当前状态](work/STATE.md) 记录阶段成果、未完成步骤和复核入口。
+固定坐标元组，把带首行的交替和看作一形式上的线性泛函。逐行配对给出局部消去，区域变量对 $X_v$ 的偏导为一，因而可以消去该分母。最后对可达族的删除理想做容斥求和。详见[证明对照](output/PROOF.md)。
 
 ## 交付
 
-[正式项目](output/) 包含源码、工具链、依赖锁和核验配置。记录实际完整定理、符号和证明对应、公理依赖、构建和 Comparator 核验结果，标明所用环境和复现方式。题面是否忠实仍由 Owner 审核。
+[正式项目](output/) 包含源码、工具链、依赖锁和核验配置。[核验记录](output/README.md#verification) 给出定理类型、公理依赖、构建与 Comparator 结果。题面是否忠实仍由 Owner 审核。
