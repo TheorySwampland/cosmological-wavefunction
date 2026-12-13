@@ -4,7 +4,7 @@
 
 ## Reuse
 
-本单元保留本仓 [`14945b1` 的原稿](../input/proof.md)、`9d7d180` 的嵌套覆盖证明、接续时已经完成的删除与容斥模块。查找研究工作区 `Lean/`、`LeanRef/`、`Topic/`、`research-atlas-cache/`、`research-atlas-comparator/` 的 Lean 文件，接续前已知精确声明仅见于题面。对照评估端 `research-discussion/zoo/lean/review/` 下的 `solved-core.md` 和 `upstream.md`，再核对下列固定版本。
+本单元保留本仓 [`14945b1` 的原稿](../input/proof.md)、`9d7d180` 的嵌套覆盖证明、接续时已经完成的删除与容斥模块。查找研究工作区 `Lean/`、`LeanRef/`、`Topic/`、`research-atlas-cache/`、`research-atlas-comparator/` 的 Lean 文件，接续前已知精确声明仅见于题面。对照评估端 `research-task/task/research-swarm/lean/review/` 下的 `solved-core.md` 和 `upstream.md`，再核对下列固定版本。
 
 直接调用 [Mathlib `31ce06ea`](https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8)。所有项目依赖及许可证见[输入索引](../input/README.md)。[Audit.lean](../output/verification/Audit.lean) 和[实际输出](../output/verification/audit.log) 记录了下表主要声明及本题关键引理的传递公理，均包含在 `propext`、`Classical.choice`、`Quot.sound` 内。最终证明另经 [Comparator 导出重放](../output/verification/paranoid.json)。
 
