@@ -1,9 +1,0 @@
-'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Audit.edge_coefficient' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Audit.denominator' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'ResearchAtlas.Atlas0100CosmologicalTubingDifferentialIdentity.Audit.nonzero_minor' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
