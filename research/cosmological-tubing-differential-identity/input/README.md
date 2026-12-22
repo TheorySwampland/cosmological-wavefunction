@@ -2,7 +2,7 @@
 
 | 输入 | 来源 | 权威性 |
 | --- | --- | --- |
-| [Physics Atlas #100](100-cosmological-tubing-differential-identity.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/ACACIA0047/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/100-cosmological-tubing-differential-identity.md)，提交 `c239c9d` | 本次研究目标的依据 |
+| [Physics Atlas #100](100-cosmological-tubing-differential-identity.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/100-cosmological-tubing-differential-identity.md)，提交 `c239c9d` | 本次研究目标的依据 |
 | [*Canonical Differential Equations for Cosmology from Positive Geometries*](arxiv-2505.14609v2/source/Cosmo_diffeqs_v4.tex) | [arXiv:2505.14609v2](https://arxiv.org/abs/2505.14609v2) | 参考；题面恒等式（式 52）的来源 |
 | [*Geometry of Kinematic Flow*](arxiv-2504.14890v2/source/KinematicFlow-Final.tex) | [arXiv:2504.14890v2](https://arxiv.org/abs/2504.14890v2) | 参考；时间积分与 dressed graph 方法；题面未标版本，此为获取时的最新版 |
 | [*A Note on Kinematic Flow and Differential Equations for Two-Site One-Loop Graph in FRW Spacetime*](arxiv-2410.17192v5/source/main.tex) | [arXiv:2410.17192v5](https://arxiv.org/abs/2410.17192v5) | 参考；两点一圈图 |
